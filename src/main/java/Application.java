@@ -1,23 +1,14 @@
-import java.io.IOException;
+package view;
+
 import control.Controller;
 import model.Model;
-import view.View;
-
 
 public class Application {
+    public static void main(String[] args) throws Exception {
+        Model model = new Model();
+        GameView view = new GameView(40, 20); // largura x altura do ecrã
+        Controller controller = new Controller(model, view);
 
-            public static void main(String[] args) {
-                // criar o modelo (estado do jogo)
-                Model model = new Model();
-
-                // criar a view (ecrã / Lanterna)
-                View view = new View();
-
-                // criar o controller, que usa ambos
-                Controller controller = new Controller(model, view);
-
-                // arrancar o jogo
-                controller.start();
-            }
-        }
-
+        controller.start();
+    }
+}
