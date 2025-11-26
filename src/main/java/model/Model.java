@@ -1,5 +1,128 @@
 package model;
 
-public class Model {
+import java.io.BufferedReader; // classes da biblioteca standard da java para ler ficheirod
+import java.io.IOException; // sao precisas para ler .txt dos niveis
+import java.io.InputStream;
+import java.io.InputStreamReader;
 
+public class Model {
+    private char[][] map;      // cada map[x][y] do labirinto é um simbolo do labirinto, tipo #, @, etc
+    private int width; // largura e altura do mapa
+    private int height;
+
+    private Hero hero;
+    private Position exit;
+
+    public Model() {
+        loadMap("/level1.txt");     // lê o ficheiro dentro de resources
+        initializeEntities(); //percorre o mapa para ver onde está a posiçao inicial de hero
+    }
+
+
+    // Carregar Mapa
+
+    private void loadMap(String resourcePath) {
+        try {
+            InputStream is = getClass().getResourceAsStream(resourcePath);
+            BufferedReader br = new BufferedReader(new InputStreamReader(is));
+
+            String line;
+            int rows = 0;
+
+            // descobrir altura e largura
+            while ((line = br.readLine()) != null) {
+                rows++;
+                width = Math.max(width, line.length());
+            }
+
+            height = rows;
+            map = new char[height][width];
+
+            // voltar ao início do ficheiro
+            is = getClass().getResourceAsStream(resourcePath);
+            br = new BufferedReader(new InputStreamReader(is));
+
+            //descobrir tamanho
+            int y = 0;
+            while ((line = br.readLine()) != null) {
+                for (int x = 0; x < line.length(); x++) {
+                    map[y][x] = line.charAt(x);
+                }
+                y++;
+            }
+
+        } catch (IOException e) {
+            throw new RuntimeException("Erro ao carregar o mapa");
+        }
+    }
+
+
+    // Criar entidades
+
+    private void initializeEntities() {
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                char c = map[y][x];
+
+                if (c == '@') {
+                    hero = new Hero(new Position(x, y));
+                }
+
+                if (c == 'X') {
+                    exit = new Position(x, y);
+                }
+            }
+        }
+    }
+
+    public Hero getHero() {
+        return hero;
+    }
+
+    public Position getExit() {
+        return exit;
+    }
+
+    public char[][] getMap() {
+        return map;
+    }
+
+
+    //movimento
+
+    public void moveHeroUp()    { tryMove(hero.moveUp()); }
+    public void moveHeroDown()  { tryMove(hero.moveDown()); }
+    public void moveHeroLeft()  { tryMove(hero.moveLeft()); }
+    public void moveHeroRight() { tryMove(hero.moveRight()); }
+
+    private void tryMove(Position next) {
+        if (canMove(next)) {
+            hero.setPosition(next);
+        }
+    }
+
+
+    // Verificar paredes
+
+    private boolean canMove(Position p) {
+        int x = p.getX();
+        int y = p.getY();
+
+        // fora dos limites
+        if (x < 0 || y < 0 || x >= width || y >= height)
+            return false;
+
+        // parede
+        if (map[y][x] == '#')
+            return false;
+
+        return true;
+    }
+
+
+    //  Vitória
+
+    public boolean hasWon() {
+        return hero.getPosition().equals(exit);
+    }
 }
