@@ -23,10 +23,22 @@ public class Controller {
             view.draw(model);
 
             KeyStroke key = view.readInput();
+            if (key == null) continue; // segurança
+            KeyType type = key.getKeyType();
 
             if (key.getKeyType() == KeyType.EOF) running = false;
             if (key.getKeyType() == KeyType.Character && key.getCharacter() == 'q')
                 running = false;
+            // movimento com as setas
+            if (type == KeyType.ArrowUp)    model.moveHeroUp();
+            if (type == KeyType.ArrowDown)  model.moveHeroDown();
+            if (type == KeyType.ArrowLeft)  model.moveHeroLeft();
+            if (type == KeyType.ArrowRight) model.moveHeroRight();
+
+            // vitória (opcional: por agora só termina)
+            if (model.hasWon()) {
+                running = false;
+            }
 
             // mais tarde: mover herói, atualizar modelo, etc.
         }
