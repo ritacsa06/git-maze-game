@@ -4,6 +4,8 @@ import java.io.BufferedReader; // classes da biblioteca standard da java para le
 import java.io.IOException; // sao precisas para ler .txt dos niveis
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Model {
     private char[][] map;      // cada map[x][y] do labirinto é um simbolo do labirinto, tipo #, @, etc
@@ -12,8 +14,10 @@ public class Model {
 
     private Hero hero;
     private Position exit;
+    private List<Enemy> enemies;
 
     public Model() {
+        enemies = new ArrayList<>();
         loadMap("/level1.txt");     // lê o ficheiro dentro de resources
         initializeEntities(); //percorre o mapa para ver onde está a posiçao inicial de hero
     }
@@ -71,6 +75,9 @@ public class Model {
                 if (c == 'X') {
                     exit = new Position(x, y);
                 }
+                if (c == 'E') {
+                    enemies.add(new Enemy(new Position(x, y)));
+                }
             }
         }
     }
@@ -87,6 +94,10 @@ public class Model {
         return map;
     }
 
+    public List<Enemy> getEnemies() {
+        return enemies;
+    }
+
 
     //movimento
 
@@ -98,8 +109,21 @@ public class Model {
     private void tryMove(Position next) {
         if (canMove(next)) {
             hero.setPosition(next);
+            checkEnemyCollision();
         }
     }
+    private void checkEnemyCollision() {
+        for (Enemy e : enemies) {
+            if (hero.getPosition().equals(e.getPosition())) {
+                heroDies();
+                break;
+            }
+        }
+    }
+    private void heroDies() {
+        hero.setPosition(null);
+    }
+
 
 
     // Verificar paredes
@@ -126,3 +150,4 @@ public class Model {
         return hero.getPosition().equals(exit);
     }
 }
+
