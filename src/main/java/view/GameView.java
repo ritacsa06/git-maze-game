@@ -61,6 +61,10 @@ public class GameView {
             }
         }
 
+        for (var coin : model.getCoins()) {
+            Position pos = coin.getPosition();
+            graphics.putString(pos.getX(), pos.getY(), "C");
+        }
 
         // Desenhar o herói
 

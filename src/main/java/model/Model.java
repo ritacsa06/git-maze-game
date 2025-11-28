@@ -1,6 +1,6 @@
 package model;
 
-import java.io.BufferedReader; // classes da biblioteca standard da java para ler ficheirod
+import java.io.BufferedReader; // classes da biblioteca standard da java para ler ficheiros
 import java.io.IOException; // sao precisas para ler .txt dos niveis
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -15,6 +15,8 @@ public class Model {
     private Hero hero;
     private Position exit;
     private List<Enemy> enemies;
+
+    private List<Coins> coins;
 
     public Model() {
         enemies = new ArrayList<>();
@@ -64,6 +66,7 @@ public class Model {
     // Criar entidades
 
     private void initializeEntities() {
+        coins = new ArrayList<>();
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
                 char c = map[y][x];
@@ -77,6 +80,10 @@ public class Model {
                 }
                 if (c == 'E') {
                     enemies.add(new Enemy(new Position(x, y)));
+                }
+
+                if (c == 'C') {
+                    coins.add(new Coins(new Position(x, y)));
                 }
             }
         }
@@ -98,6 +105,10 @@ public class Model {
         return enemies;
     }
 
+    public List<Coins> getCoins() {  // NOVO
+        return coins;
+    }
+
 
     //movimento
 
@@ -109,6 +120,8 @@ public class Model {
     private void tryMove(Position next) {
         if (canMove(next)) {
             hero.setPosition(next);
+
+            checkCoins();
             checkEnemyCollision();
         }
     }
@@ -143,6 +156,18 @@ public class Model {
         return true;
     }
 
+    private void checkCoins() {
+        for (int i = 0; i < coins.size(); i++) {
+            Coins coin = coins.get(i);
+            if (coin.getPosition().equals(hero.getPosition())) {
+                hero.catching_coins();
+                coins.remove(i);
+                i--;
+
+            }
+        }
+    }
+
 
     //  Vitória
 
@@ -150,4 +175,9 @@ public class Model {
         return hero.getPosition().equals(exit);
     }
 }
+
+
+
+
+
 
