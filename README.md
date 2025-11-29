@@ -14,11 +14,14 @@ Implemented feautures:
 -Lógica do Controller
 
 Planned feautures:
--Movimento dos inimigos ![Enimigos a mover-se](https://i.picasion.com/pic92/cd7e8931a0761db2b81c972ecf588ef8.gif)
+-Movimento dos inimigos 
+![Enimigos a mover-se](https://i.picasion.com/pic92/cd7e8931a0761db2b81c972ecf588ef8.gif)
 -Mecânicas completas de vitória/derrota
 -Loop de jogo e atualizações
 -Mais níveis
--Melhor gestão de input
+-Menu inicial e outputs face ao desempenho do jogador
+![menu](https://github.com/user-attachments/assets/95e23c20-2a18-496e-b9f5-ecef3b9b1d41)
+
 -Colisões completas (inimigo e herói, moedas)
 
 
