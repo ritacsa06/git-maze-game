@@ -60,6 +60,10 @@ public class GameView {
         if (exitPos != null) {
             graphics.putString(exitPos.getX(), exitPos.getY(), "X");
         }
+        for (var coin : model.getCoins()) {
+            Position pos = coin.getPosition();
+            graphics.putString(pos.getX(), pos.getY(), "C");
+        }
 
         // Desenhar o herói
         Position heroPos = model.getHero().getPosition();

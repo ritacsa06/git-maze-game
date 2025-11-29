@@ -2,6 +2,8 @@ package model;
 
 import java.io.BufferedReader; // classes da biblioteca standard da java para ler ficheiros
 import java.io.IOException;    // sao precisas para ler .txt dos niveis
+import java.io.BufferedReader; // classes da biblioteca standard da java para ler ficheiros
+import java.io.IOException; // sao precisas para ler .txt dos niveis
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
@@ -14,8 +16,12 @@ public class Model {
 
     private Hero hero;
     private Position exit;
+    private List<Enemy> enemies;
+
+    private List<Coins> coins;
 
     public Model() {
+        enemies = new ArrayList<>();
         loadMap("/level1.txt");     // lê o ficheiro dentro de resources
         initializeEntities();       // percorre o mapa para ver onde está a posição inicial de hero e a saída
     }
@@ -60,6 +66,7 @@ public class Model {
 
     // Criar entidades
     private void initializeEntities() {
+        coins = new ArrayList<>();
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
                 char c = map[y][x];
@@ -72,6 +79,13 @@ public class Model {
                 if (c == 'X') {
                     exit = new Position(x, y);
                     map[y][x] = ' '; // tira o X do mapa, só guardamos a posição
+                }
+                if (c == 'E') {
+                    enemies.add(new Enemy(new Position(x, y)));
+                }
+
+                if (c == 'C') {
+                    coins.add(new Coins(new Position(x, y)));
                 }
             }
         }
@@ -90,6 +104,17 @@ public class Model {
     }
 
     // movimento
+    public List<Enemy> getEnemies() {
+        return enemies;
+    }
+
+    public List<Coins> getCoins() {  // NOVO
+        return coins;
+    }
+
+
+    //movimento
+
     public void moveHeroUp()    { tryMove(hero.moveUp()); }
     public void moveHeroDown()  { tryMove(hero.moveDown()); }
     public void moveHeroLeft()  { tryMove(hero.moveLeft()); }
@@ -98,8 +123,23 @@ public class Model {
     private void tryMove(Position next) {
         if (canMove(next)) {
             hero.setPosition(next);
+
+            checkCoins();
+            checkEnemyCollision();
         }
     }
+    private void checkEnemyCollision() {
+        for (Enemy e : enemies) {
+            if (hero.getPosition().equals(e.getPosition())) {
+                heroDies();
+                break;
+            }
+        }
+    }
+    private void heroDies() {
+        hero.setPosition(null);
+    }
+
 
     // Verificar paredes
     private boolean canMove(Position p) {
@@ -118,7 +158,28 @@ public class Model {
     }
 
     // Vitória
+    private void checkCoins() {
+        for (int i = 0; i < coins.size(); i++) {
+            Coins coin = coins.get(i);
+            if (coin.getPosition().equals(hero.getPosition())) {
+                hero.catching_coins();
+                coins.remove(i);
+                i--;
+
+            }
+        }
+    }
+
+
+    //  Vitória
+
     public boolean hasWon() {
         return hero.getPosition().equals(exit);
     }
 }
+
+
+
+
+
+

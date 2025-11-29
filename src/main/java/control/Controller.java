@@ -35,8 +35,15 @@ public class Controller {
             if (type == KeyType.ArrowLeft)  model.moveHeroLeft();
             if (type == KeyType.ArrowRight) model.moveHeroRight();
 
+            if (model.getHero().getPosition() == null) {
+                System.out.println("GAME OVER!");
+                running = false;
+                continue;
+            }
+
             // vitória (opcional: por agora só termina)
             if (model.hasWon()) {
+                System.out.println("YOU WIN!");
                 running = false;
             }
 
