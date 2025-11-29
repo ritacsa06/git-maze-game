@@ -1,13 +1,15 @@
 package model;
 
-import java.io.BufferedReader; // classes da biblioteca standard da java para ler ficheirod
-import java.io.IOException; // sao precisas para ler .txt dos niveis
+import java.io.BufferedReader; // classes da biblioteca standard da java para ler ficheiros
+import java.io.IOException;    // sao precisas para ler .txt dos niveis
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Model {
-    private char[][] map;      // cada map[x][y] do labirinto é um simbolo do labirinto, tipo #, @, etc
-    private int width; // largura e altura do mapa
+    private char[][] map;      // cada map[y][x] do labirinto é um simbolo do labirinto, tipo #, @, etc
+    private int width;         // largura e altura do mapa
     private int height;
 
     private Hero hero;
@@ -15,50 +17,48 @@ public class Model {
 
     public Model() {
         loadMap("/level1.txt");     // lê o ficheiro dentro de resources
-        initializeEntities(); //percorre o mapa para ver onde está a posiçao inicial de hero
+        initializeEntities();       // percorre o mapa para ver onde está a posição inicial de hero e a saída
     }
 
-
     // Carregar Mapa
-
     private void loadMap(String resourcePath) {
-        try {
-            InputStream is = getClass().getResourceAsStream(resourcePath);
+        try (InputStream is = getClass().getResourceAsStream(resourcePath)) {
+            if (is == null) {
+                throw new RuntimeException("Mapa não encontrado: " + resourcePath);
+            }
+
             BufferedReader br = new BufferedReader(new InputStreamReader(is));
 
+            List<String> lines = new ArrayList<>();
             String line;
-            int rows = 0;
 
-            // descobrir altura e largura
+            // guardar todas as linhas e descobrir altura e largura máximas
             while ((line = br.readLine()) != null) {
-                rows++;
+                lines.add(line);
                 width = Math.max(width, line.length());
             }
 
-            height = rows;
+            height = lines.size();
             map = new char[height][width];
 
-            // voltar ao início do ficheiro
-            is = getClass().getResourceAsStream(resourcePath);
-            br = new BufferedReader(new InputStreamReader(is));
-
-            //descobrir tamanho
-            int y = 0;
-            while ((line = br.readLine()) != null) {
-                for (int x = 0; x < line.length(); x++) {
-                    map[y][x] = line.charAt(x);
+            // copiar as linhas para o array 2D, preenchendo o resto com espaços
+            for (int y = 0; y < height; y++) {
+                String row = lines.get(y);
+                for (int x = 0; x < width; x++) {
+                    if (x < row.length()) {
+                        map[y][x] = row.charAt(x);
+                    } else {
+                        map[y][x] = ' '; // fora do texto -> vazio
+                    }
                 }
-                y++;
             }
 
         } catch (IOException e) {
-            throw new RuntimeException("Erro ao carregar o mapa");
+            throw new RuntimeException("Erro ao carregar o mapa", e);
         }
     }
 
-
     // Criar entidades
-
     private void initializeEntities() {
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
@@ -66,10 +66,12 @@ public class Model {
 
                 if (c == '@') {
                     hero = new Hero(new Position(x, y));
+                    map[y][x] = ' '; // tira o @ do mapa, o hero é desenhado à parte
                 }
 
                 if (c == 'X') {
                     exit = new Position(x, y);
+                    map[y][x] = ' '; // tira o X do mapa, só guardamos a posição
                 }
             }
         }
@@ -87,9 +89,7 @@ public class Model {
         return map;
     }
 
-
-    //movimento
-
+    // movimento
     public void moveHeroUp()    { tryMove(hero.moveUp()); }
     public void moveHeroDown()  { tryMove(hero.moveDown()); }
     public void moveHeroLeft()  { tryMove(hero.moveLeft()); }
@@ -101,9 +101,7 @@ public class Model {
         }
     }
 
-
     // Verificar paredes
-
     private boolean canMove(Position p) {
         int x = p.getX();
         int y = p.getY();
@@ -119,9 +117,7 @@ public class Model {
         return true;
     }
 
-
-    //  Vitória
-
+    // Vitória
     public boolean hasWon() {
         return hero.getPosition().equals(exit);
     }

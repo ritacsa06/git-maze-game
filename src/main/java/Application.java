@@ -6,7 +6,7 @@ import model.Model;
 public class Application {
     public static void main(String[] args) throws Exception {
         Model model = new Model();
-        GameView view = new GameView(30, 15); // largura x altura do ecrã
+        GameView view = new GameView(51, 15); // largura x altura do ecrã
         Controller controller = new Controller(model, view);
 
         controller.start();

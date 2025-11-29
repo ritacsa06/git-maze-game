@@ -39,31 +39,29 @@ public class GameView {
 
         char[][] map = model.getMap();
 
-
-        // Desenhar o mapa
-
+        // Desenhar o mapa (paredes, inimigos, chão)
         for (int y = 0; y < map.length; y++) {
             for (int x = 0; x < map[y].length; x++) {
 
                 char c = map[y][x];
 
-                // Desenhar paredes, chão, saída
                 if (c == '#') {
-                    graphics.putString(x, y, "#");
+                    graphics.putString(x, y, "#");   // parede
                 } else if (c == 'E') {
-                    graphics.putString(x, y, "E");
-                } else if(c=='X'){
-                    graphics.putString(x, y, "X");
-                }
-                else {
-                    graphics.putString(x, y, " ");
+                    graphics.putString(x, y, "E");   // inimigo (se já estiveres a usar)
+                } else {
+                    graphics.putString(x, y, " ");   // chão vazio
                 }
             }
         }
 
+        // Desenhar a saída (X) pela posição guardada no Model
+        Position exitPos = model.getExit();
+        if (exitPos != null) {
+            graphics.putString(exitPos.getX(), exitPos.getY(), "X");
+        }
 
         // Desenhar o herói
-
         Position heroPos = model.getHero().getPosition();
         graphics.putString(heroPos.getX(), heroPos.getY(), "@");
 
