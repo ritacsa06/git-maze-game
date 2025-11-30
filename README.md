@@ -84,13 +84,6 @@ Este padrão foi selecionado porque obedece ao Princípio da Responsabilidade Ú
 
 As classews podem ser encontradas nestes ficheiros:
 
--[Model](raw.githubusercontent.com)
-
--[ArenaFactory]
-
--[Arena](raw.githubusercontent.com)
-
--[ArenaLoader]
 
 
 
@@ -133,7 +126,14 @@ Este design pattern utiliza uma “Fábrica” para fazer a Arena em vez de ser 
 **Implementação**
 
 As classews podem ser encontradas nestes ficheiros:
-(faltam os links)
+-[Model]([raw.githubusercontent.com](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/ba7695bf66875b5bd8c1b3922c9983d01e1ce5ad/src/main/java/model/Model.java))
+
+-[ArenaFactory]
+
+-[Arena](raw.githubusercontent.com)
+
+-[ArenaLoader]
+
 
 (Nota: o UML contém os dois Design Patterns implementados e está contigo no final desta seccção)
 
