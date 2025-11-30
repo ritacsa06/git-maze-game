@@ -87,23 +87,29 @@ As classes podem ser encontradas nestes ficheiros:
 
 MODEL(M)
 
--[Model]()
+-[Model](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/160c78c24f7c1fae00a52b47646b69618952bc46/src/main/java/model/Model.java
+)
 
--[Arena]()
+-[Arena](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/f77fd3a953e640b008836fa069fe5dd2f1956d4e/src/main/java/model/arena/Arena.java)
 
--[Hero]()
+-[Hero](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/160c78c24f7c1fae00a52b47646b69618952bc46/src/main/java/model/entities/Hero.java
+)
 
--[Enemy]()
+-[Enemy](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/160c78c24f7c1fae00a52b47646b69618952bc46/src/main/java/model/entities/Enemy.java
+)
 
--[Coins]()
+-[Coins](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/160c78c24f7c1fae00a52b47646b69618952bc46/src/main/java/model/entities/Coins.java
+)
 
--[Position]()
+-[Position](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/160c78c24f7c1fae00a52b47646b69618952bc46/src/main/java/model/entities/Position.java
+)
 
--[Entity]()
+-[Entity](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/160c78c24f7c1fae00a52b47646b69618952bc46/src/main/java/model/entities/Entity.java
+)
 
--[ArenaFactory]()
+-[ArenaFactory](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/f77fd3a953e640b008836fa069fe5dd2f1956d4e/src/main/java/model/arena/ArenaFactory.java))
 
--[ArenaLoader]()
+-[ArenaLoader](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/f77fd3a953e640b008836fa069fe5dd2f1956d4e/src/main/java/model/arena/ArenaLoader.java)
 
 
 VIEW(V)
