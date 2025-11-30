@@ -103,7 +103,6 @@ public class Model {
         return map;
     }
 
-    // movimento
     public List<Enemy> getEnemies() {
         return enemies;
     }
@@ -111,6 +110,7 @@ public class Model {
     public List<Coins> getCoins() {  // NOVO
         return coins;
     }
+
 
 
     //movimento
