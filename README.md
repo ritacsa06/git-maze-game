@@ -27,7 +27,8 @@ Mensagens de vitória/derrota : o jogo exibe no terminal "GAME OVER!" ao perder 
 
 
 
-https://github.com/user-attachments/assets/938ca23b-947a-4401-b6e6-28b6ab27d134
+![funcionalidades implementadas](https://github.com/user-attachments/assets/938ca23b-947a-4401-b6e6-28b6ab27d134)
+
 (vídeo ilustrativo de algumas funcionalidades implementadas no jogo)
 
 
