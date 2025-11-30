@@ -9,7 +9,7 @@ import com.googlecode.lanterna.screen.Screen;
 import com.googlecode.lanterna.screen.TerminalScreen;
 
 import model.Model;
-import model.Position;
+import model.entities.Position;
 
 import java.io.IOException;
 
