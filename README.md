@@ -82,8 +82,10 @@ Este padrão foi selecionado porque obedece ao Princípio da Responsabilidade Ú
 
 **Implementação**
 
-O seguinte diagrama mostra como o design pattern MVC foi mapeado para a nossa aplicação:
-[falta UML e links]
+As classews podem ser encontradas nestes ficheiros:
+(faltam os links)
+
+(Nota: o UML contém os dois Design Patterns implementados e está contigo no final desta seccção)
 
 
 **Consequências**
@@ -101,5 +103,52 @@ Mesmo assim haverá:
 Mais ficheiros para gerir: em vez de termos tudo num ficheiro Game.java, agora temos Model.java, GameView.java, Controller.java, Application.java, mais todas as classes das entidades. 
 
 Contudo, neste projeto, este aspeto menos positivo compensa face a todos os outros.
+
+
+### Factory Method
+
+**Contexto do problema**
+
+No design antigo da classe Model, esta era responsável por gerir o estado do jogo e o movimento do herói, mas também por toda a lógica de carregamento do mapa e inicialização das entidades (Herói, Saída, Inimigos, Moedas).
+Na estrutura do Model antigo o problema residia nos métodos loadMap() e initializeEntities() (sublinhados no ficheiro old_menu.txt em anexo FALTA ISTO).
+
+Violação do SRP (Single Responsibility Principle): a classe Model acumulava as responsabilidades de gestão do jogo e de criação e configuração inicial da arena; qualquer alteração no formato do mapa ou na forma como as entidades eram criadas forçava a modificação da classe Model.
+
+Alto Acoplamento: ter esta lógica toda junta, violava o princípio Baixo Acoplamento/Alta Coesão: qualquer mudança na criação da arena (por exemplo, um novo formato de mapa) obrigava a mudar o Model.
+
+**O Design pattern**
+
+Para resolver este problema utilizou-se  o design pattern Factory Method.
+Este design pattern utiliza uma “Fábrica” para fazer a Arena em vez de ser a classe Model a responsável pela criação de tudo sozinha. Agora, o Model só se preocupa em mover e verificar colisões. A parte de montar a Arena (carregar o mapa e criar entidades) foi passada para as novas classes ArenaLoader() e ArenaFactory(). 
+
+**Implementação**
+
+As classews podem ser encontradas nestes ficheiros:
+(faltam os links)
+
+(Nota: o UML contém os dois Design Patterns implementados e está contigo no final desta seccção)
+
+
+**Consequências**
+
+O uso do design pattern Factory Method permitiu o seguinte:
+
+Código Mais Limpo: a classe Model deixou de ter um código gigante de leitura de ficheiros; cada classe agora só faz uma coisa o que torna o código mais fácil de entender porque cada ficheiro tem um propósito específico.
+
+Mais flexível: se se quiser que o mapa seja lido de um ficheiro que não seja .txt, só é preciso de mudar o ArenaLoader; o Model e o resto do código ficam a funcionar na mesma.
+
+Mais Fácil de Testar: é possível testar se a ArenaFactory coloca as entidades corretamente sem ter que inicializar o jogo todo no Model.
+
+Mesmo assim haverá:
+
+Mais Classes: foi preciso adicionar duas novas classes (Arena Loader e Arena Factory), o projeto fica com mais ficheiros. 
+
+Contudo, este aspeto compensa os outros.
+
+**UML (MVC e Factory Method)**
+
+![menu](<img width="1081" height="721" alt="uml_ldts" src="https://github.com/user-attachments/assets/669ab97a-f282-4246-9d5d-58e8fad5be05" />)
+
+
 
 
