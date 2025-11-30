@@ -50,6 +50,7 @@ Menu inicial e outputs face ao desempenho do jogador: Existirá um menu inicial 
 ### DESIGN:
 
 **Contexto do problema**
+
 Na pesquisa realizada sobre design patterns, deparamo-nos com um exemplo bastante utilizado, tanto no projeto “Hero” desenvolvido em aula, como em trabalhos de alunos de anos anteriores. Estamos a falar do design pattern MVC, que faz com que a lógica do jogo, o output visual e o controlo dos inputs, fiquem organizados em vez de todos no mesmo sítio. Se estes se encontrassem todos na mesma estrutura,  violariam o Princípio da Responsabilidade Única. Este princípio defende que cada classe deve ser responsável por uma única função, resultando num código mais fácil de manter, testar e reutilizar.
 
 **O Design pattern**
@@ -71,6 +72,7 @@ O seguinte diagrama mostra como o design pattern MVC foi mapeado para a nossa ap
 
 
 **Consequências**
+
 O uso do design pattern MVC permitiu  o seguinte:
 
 Cada classe tem uma função clara: O Model trata da lógica do jogo, o GameView desenha tudo no ecrã, e o Controller processa as teclas que o jogador pressiona. Isto torna o código mais fácil de entender porque cada ficheiro tem um propósito específico.
