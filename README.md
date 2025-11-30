@@ -287,7 +287,8 @@ O game loop no método start() do Controller está a misturar várias responsabi
 
 ## TESTES
 
-![coverage_report](<img width="1604" height="419" alt="testes" src="https://github.com/user-attachments/assets/d3644fbe-dd5d-47ff-a872-23606112c6f1" />)
+<img width="1604" height="419" alt="testes" src="https://github.com/user-attachments/assets/cba8b80f-1b35-48dc-aa16-be5c7ef9e41d" />
+
 
 
 
