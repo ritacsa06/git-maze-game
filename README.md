@@ -5,7 +5,7 @@ O próximo nível só fica disponível se o jogador apanhar a totalidade das moe
 
 Este projeto foi desenvolvido por Ariana Costa (up202404631@up.pt), Madalena Rodrigues (up202404211@up.pt) e Rita Alves (up202404218@up.pt) no âmbito da UC LDTS 2025/2026.
 
-Funcionalidades Implementadas:
+### FUNCIONALIDADES IMPLEMENTADAS:
 
 Entidades principais criadas: Herói, inimigos, moedas.
 
@@ -27,7 +27,7 @@ Mensagens de vitória/derrota : O jogo exibe no terminal "GAME OVER!" ao perder 
 
 
 
-Planned feautures:
+### FUNCIONALIDADES PLANEADAS:
 
 Movimento dos inimigos: Os inimigos vão apresentar um movimento perpétuo de cima/baixo ou de esquerda/direita
 
@@ -44,4 +44,45 @@ Mostrar pontuação: No ecrã haverá um contador em percentagem das moedas reco
 
 Menu inicial e outputs face ao desempenho do jogador: Existirá um menu inicial com as opções de iniciar o jogo ou sair do jogo, e duas mensagens escritas no ecrã, uma para quando o jogador perde e outra para quando o jogador ganha. As duas últimas também terão botões interativos que permitem tentar de novo o nível e sair do jogo ou repeti-lo, respetivamente. 
 ![menu](https://github.com/user-attachments/assets/95e23c20-2a18-496e-b9f5-ecef3b9b1d41)
+
+
+
+### DESIGN:
+
+**Contexto do problema**
+Na pesquisa realizada sobre design patterns, deparamo-nos com um exemplo bastante utilizado, tanto no projeto “Hero” desenvolvido em aula, como em trabalhos de alunos de anos anteriores. Estamos a falar do design pattern MVC, que faz com que a lógica do jogo, o output visual e o controlo dos inputs, fiquem organizados em vez de todos no mesmo sítio. Se estes se encontrassem todos na mesma estrutura,  violariam o Princípio da Responsabilidade Única. Este princípio defende que cada classe deve ser responsável por uma única função, resultando num código mais fácil de manter, testar e reutilizar.
+
+**O Design pattern**
+
+Aplicamos então o design pattern Model-View-Controller (MVC). Este padrão separa a aplicação em três componentes que se interligam:
+
+-Model: Gere os dados do jogo e a lógica do mesmo;
+
+-View: Trata da apresentação e do output visual;
+
+-Controller: Processa o input do utilizador e coordena entre Model e View;
+
+Este padrão foi selecionado porque obedece ao Princípio da Responsabilidade Única, fornecendo uma clara separação de responsabilidades, tornando cada componente independente, ou seja, não é preciso executar a interface gráfica completa de cada vez que quisermos testar apenas um deles.
+
+**Implementação**
+
+O seguinte diagrama mostra como o design pattern MVC foi mapeado para a nossa aplicação:
+[falta UML e links]
+
+
+**Consequências**
+O uso do design pattern MVC permitiu  o seguinte:
+
+Cada classe tem uma função clara: O Model trata da lógica do jogo, o GameView desenha tudo no ecrã, e o Controller processa as teclas que o jogador pressiona. Isto torna o código mais fácil de entender porque cada ficheiro tem um propósito específico.
+
+Podemos testar as partes separadamente: Podemos testar, por exemplo,  se as colisões funcionam bem no Model sem precisar de abrir uma janela gráfica. 
+
+Código mais organizado e fácil de manter: Quando queremos adicionar uma nova funcionalidade, sabemos exatamente onde a adicionar - se for uma regra do jogo é no Model,  se for mudar a posição de algo é no GameView, se for para adicionar um novo comando de teclado é no Controller.
+
+Mesmo assim haverá:
+
+Mais ficheiros para gerir: Em vez de termos tudo num ficheiro Game.java, agora temos Model.java, GameView.java, Controller.java, Application.java, mais todas as classes das entidades. 
+
+Contudo, neste projeto, este aspeto menos positivo compensa face a todos os outros.
+
 
