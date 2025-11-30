@@ -228,7 +228,7 @@ Este design pattern utiliza uma “Fábrica” para fazer a Arena em vez de ser 
 
 As classes podem ser encontradas nestes ficheiros:
 
--[Model](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/ba7695bf66875b5bd8c1b3922c9983d01e1ce5ad/src/main/java/model/Model.java))
+-[Model](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/ba7695bf66875b5bd8c1b3922c9983d01e1ce5ad/src/main/java/model/Model.java)
 
 -[ArenaFactory](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/f77fd3a953e640b008836fa069fe5dd2f1956d4e/src/main/java/model/arena/ArenaFactory.java)
 
@@ -259,6 +259,22 @@ Contudo, este aspeto compensa os outros.
 ### UML (MVC e Factory Method)
 
 ![UML](https://github.com/user-attachments/assets/b64dfd4f-786d-4674-8814-f079d47bc681)
+
+
+## Coding Smells
+
+**1.** Nomenclatura Inconsistente:
+A classe principal Model, está dentro de uma pasta model (package model). Isto torna o nome da classe redundante e âmbiguo, porque viola o princípio de clareza: estamos a dizer a mesma coisa duas vezes. No futuro, para resolver isto, a classe Model deve ser renomeada.
+
+**2.** Responsabilidade Excessiva
+Mesmo depois de usarmos o Factory Method para simplificar, a classe Model ainda está a fazer demasiadas coisas. Ela não só gere o estado do jogo, como também é responsável por toda a lógica de colisão, verificação de limites e recolha de moedas (canMove, checkCoins, checkEnemyCollision). Se tivermos de adicionar novas features, vamos ter sempre de mexer nesta classe. Para resolver isto, vamos criar classes especializadas dentro da pasta model, por exemplo, uma CollisionDetector que só trata das colisões, e o Model apenas a usa.
+
+**3.** Acoplamento Forte
+A classe Controller está demasiada acoplada aos detalhes de implementação do Model, ou seja, o Controller tem conhecimento da lógica do jogo que apenas deveria ser conhecido pelo Model.Para além disso, o Controller tem lógica de apresentação que deveria estar contemplada no view. Para resolver este problema, o Controller deve ser simplificado para apenas receber o input e incumbir a apresentação totalmente à classe View, garantindo que o Model é o único a conhecer e a gerir as regras do jogo.
+
+**4.** Game Loop Mal Implementado
+O game loop no método start() do Controller está a misturar várias responsabilidades num único método muito extenso. Este método tornará dificil o restante desenvolvimento do jogo, como quando quisermos adicionar estados ao mesmo (ex:menu,pausa, game over screen). A solução será implementar um game loop estruturado com fases claras ou até mesmo usar o design pattern State para gerir diferentes estados do jogo.
+
 
 
 
