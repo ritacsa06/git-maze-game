@@ -186,7 +186,7 @@ Na estrutura do Model antigo o problema residia nos métodos loadMap() e initial
                     }}}
 
          catch (IOException e) {
-            throw new RuntimeException("Erro ao carregar o mapa", e);}} ``
+            throw new RuntimeException("Erro ao carregar o mapa", e);}} ``` 
 
 Violação do SRP (Single Responsibility Principle): a classe Model acumulava as responsabilidades de gestão do jogo e de criação e configuração inicial da arena; qualquer alteração no formato do mapa ou na forma como as entidades eram criadas forçava a modificação da classe Model.
 
