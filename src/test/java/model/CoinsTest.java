@@ -5,25 +5,28 @@ import model.entities.Position;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
 
 public class CoinsTest {
 
     @Test
-    public void testCoinsStoresPosition() {
-        Position p = new Position(3, 5);
-        Coins coin = new Coins(p);
-
-        assertEquals(p, coin.getPosition());
+    public void testCoinsCreationAndPosition() {
+        Coins coin = new Coins(new Position(3, 5));
+        assertEquals(new Position(3, 5), coin.getPosition());
     }
 
     @Test
-    public void testCoinsWithMockedPosition() {
+    public void testSetPosition() {
+        Coins coin = new Coins(new Position(3, 5));
+        coin.setPosition(new Position(7, 8));
+        assertEquals(new Position(7, 8), coin.getPosition());
+    }
 
-        Position mockPos = mock(Position.class);
-        Coins coin = new Coins(mockPos);
+    @Test
+    public void testMultipleCoins() {
+        Coins c1 = new Coins(new Position(0, 0));
+        Coins c2 = new Coins(new Position(5, 5));
 
-        assertSame(mockPos, coin.getPosition(),
-                "Coins deve guardar exatamente a referência passada no construtor");
+        assertNotEquals(c1.getPosition(), c2.getPosition());
+        assertNotSame(c1, c2);
     }
 }
