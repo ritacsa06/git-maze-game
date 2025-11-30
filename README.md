@@ -82,12 +82,46 @@ Este padrão foi selecionado porque obedece ao Princípio da Responsabilidade Ú
 
 **Implementação**
 
-As classews podem ser encontradas nestes ficheiros:
+As classes podem ser encontradas nestes ficheiros:
+
+
+MODEL(M)
+
+-[Model]()
+
+-[Arena]()
+
+-[Hero]()
+
+-[Enemy]()
+
+-[Coins]()
+
+-[Position]()
+
+-[Entity]()
+
+-[ArenaFactory]()
+
+-[ArenaLoader]()
+
+
+VIEW(V)
+
+-[GameView]()
+
+
+CONTROLLER(C)
+
+-[Controller]()
+
+
+Arranque
+-[Application]()
 
 
 
-
-(Nota: o UML contém os dois Design Patterns implementados e está contigo no final desta seccção)
+(Nota: o UML contém os dois Design Patterns implementados e está contido no final desta seccção)
 
 
 **Consequências**
@@ -125,19 +159,18 @@ Este design pattern utiliza uma “Fábrica” para fazer a Arena em vez de ser 
 
 **Implementação**
 
-As classews podem ser encontradas nestes ficheiros:
+As classes podem ser encontradas nestes ficheiros:
 
--Model([raw.githubusercontent.com](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/ba7695bf66875b5bd8c1b3922c9983d01e1ce5ad/src/main/java/model/Model.java))
+-[Model](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/ba7695bf66875b5bd8c1b3922c9983d01e1ce5ad/src/main/java/model/Model.java))
 
--ArenaFactory 
+-[ArenaFactory](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/f77fd3a953e640b008836fa069fe5dd2f1956d4e/src/main/java/model/arena/ArenaFactory.java)
 
--Arena (https://github.com/FEUP-LDTS-2025/project-t17g07/blob/f77fd3a953e640b008836fa069fe5dd2f1956d4e/src/main/java/model/arena/Arena.java)
+-[Arena](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/f77fd3a953e640b008836fa069fe5dd2f1956d4e/src/main/java/model/arena/Arena.java)
+
+-[ArenaLoader](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/f77fd3a953e640b008836fa069fe5dd2f1956d4e/src/main/java/model/arena/ArenaLoader.java)
 
 
--[ArenaLoader]
-
-
-(Nota: o UML contém os dois Design Patterns implementados e está contigo no final desta seccção)
+(Nota: o UML contém os dois Design Patterns implementados e está contido no final desta seccção)
 
 
 **Consequências**
