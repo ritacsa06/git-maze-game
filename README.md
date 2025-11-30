@@ -83,8 +83,12 @@ Este padrão foi selecionado porque obedece ao Princípio da Responsabilidade Ú
 **Implementação**
 
 As classews podem ser encontradas nestes ficheiros:
+
 -[Model]
-(https://raw.githubusercontent.com/FEUP-LDTS-2025/project-t17g07/refs/heads/main/src/main/java/model/Model.java?token=GHSAT0AAAAAADO6WIE6IHMNTVCMO4C5UJ2W2JMYCEA-)
+-[ArenaFactory]
+-[Arena]
+-[ArenaLoader]
+
 
 
 (Nota: o UML contém os dois Design Patterns implementados e está contigo no final desta seccção)
