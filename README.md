@@ -158,7 +158,7 @@ Contudo, neste projeto, este aspeto menos positivo compensa face a todos os outr
 No design antigo da classe Model, esta era responsável por gerir o estado do jogo e o movimento do herói, mas também por toda a lógica de carregamento do mapa e inicialização das entidades (Herói, Saída, Inimigos, Moedas).
 Na estrutura do Model antigo o problema residia nos métodos loadMap() e initializeEntities()
 
-      private void loadMap(String resourcePath) {
+     ``` private void loadMap(String resourcePath) {
         try (InputStream is = getClass().getResourceAsStream(resourcePath)) {
             if (is == null) {
                 throw new RuntimeException("Mapa não encontrado: " + resourcePath);}
@@ -187,10 +187,10 @@ Na estrutura do Model antigo o problema residia nos métodos loadMap() e initial
                     }}}
 
          catch (IOException e) {
-            throw new RuntimeException("Erro ao carregar o mapa", e);}} 
+            throw new RuntimeException("Erro ao carregar o mapa", e);}} ``` 
             
 
-             private void initializeEntities() {
+            ```  private void initializeEntities() {
         coins = new ArrayList<>();
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
@@ -208,7 +208,8 @@ Na estrutura do Model antigo o problema residia nos métodos loadMap() e initial
                     enemies.add(new Enemy(new Position(x, y)));}
 
                 if (c == 'C') {
-                    coins.add(new Coins(new Position(x, y)));}}}}
+                    coins.add(new Coins(new Position(x, y)));}}}} ```  
+                    
 
 Violação do SRP (Single Responsibility Principle): a classe Model acumulava as responsabilidades de gestão do jogo e de criação e configuração inicial da arena; qualquer alteração no formato do mapa ou na forma como as entidades eram criadas forçava a modificação da classe Model.
 
