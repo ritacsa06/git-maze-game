@@ -129,9 +129,10 @@ As classews podem ser encontradas nestes ficheiros:
 
 -Model([raw.githubusercontent.com](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/ba7695bf66875b5bd8c1b3922c9983d01e1ce5ad/src/main/java/model/Model.java))
 
--[ArenaFactory]
+-ArenaFactory 
 
--[Arena
+-Arena (https://github.com/FEUP-LDTS-2025/project-t17g07/blob/f77fd3a953e640b008836fa069fe5dd2f1956d4e/src/main/java/model/arena/Arena.java)
+
 
 -[ArenaLoader]
 
