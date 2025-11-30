@@ -5,7 +5,7 @@ O próximo nível só fica disponível se o jogador apanhar a totalidade das moe
 
 Este projeto foi desenvolvido por Ariana Costa (up202404631@up.pt), Madalena Rodrigues (up202404211@up.pt) e Rita Alves (up202404218@up.pt) no âmbito da UC LDTS 2025/2026.
 
-### FUNCIONALIDADES IMPLEMENTADAS:
+## FUNCIONALIDADES IMPLEMENTADAS:
 
 Entidades principais criadas: herói, inimigos, moedas.
 
@@ -27,7 +27,7 @@ Mensagens de vitória/derrota : o jogo exibe no terminal "GAME OVER!" ao perder 
 
 
 
-### FUNCIONALIDADES PLANEADAS:
+## FUNCIONALIDADES PLANEADAS:
 
 Movimento dos inimigos: os inimigos vão apresentar um movimento perpétuo de cima/baixo ou de esquerda/direita.
 
@@ -48,11 +48,11 @@ Menu inicial e outputs face ao desempenho do jogador: existirá um menu inicial 
 
 
 
-### DESIGN:
+## DESIGN:
 
-# MVC
+### MVC
 
-```**Contexto do problema**
+**Contexto do problema**
 
 Na pesquisa realizada sobre design patterns, deparamo-nos com um exemplo bastante utilizado, tanto no projeto “Hero” desenvolvido em aula, como em trabalhos de alunos de anos anteriores. Estamos a falar do design pattern MVC, que faz com que a lógica do jogo, o output visual e o controlo dos inputs, fiquem organizados em vez de todos no mesmo sítio. Se estes se encontrassem todos na mesma estrutura,  violariam o Princípio da Responsabilidade Única. Este princípio defende que cada classe deve ser responsável por uma única função, resultando num código mais fácil de manter, testar e reutilizar.
 
@@ -88,6 +88,6 @@ Mesmo assim haverá:
 
 Mais ficheiros para gerir: em vez de termos tudo num ficheiro Game.java, agora temos Model.java, GameView.java, Controller.java, Application.java, mais todas as classes das entidades. 
 
-Contudo, neste projeto, este aspeto menos positivo compensa face a todos os outros.``
+Contudo, neste projeto, este aspeto menos positivo compensa face a todos os outros.
 
 
