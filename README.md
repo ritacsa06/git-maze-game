@@ -147,7 +147,8 @@ Contudo, este aspeto compensa os outros.
 
 **UML (MVC e Factory Method)**
 
-![menu](<img width="1081" height="721" alt="uml_ldts" src="https://github.com/user-attachments/assets/669ab97a-f282-4246-9d5d-58e8fad5be05" />)
+![UML](https://github.com/user-attachments/assets/b64dfd4f-786d-4674-8814-f079d47bc681)
+
 
 
 
