@@ -1,4 +1,4 @@
-package model;
+package model.entities;
 
 public class Hero extends Entity {
     private int coins_sum=0;

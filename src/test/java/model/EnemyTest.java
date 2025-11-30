@@ -1,5 +1,7 @@
 package model;
 
+import model.entities.Enemy;
+import model.entities.Position;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
