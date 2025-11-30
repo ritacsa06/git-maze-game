@@ -156,7 +156,37 @@ Contudo, neste projeto, este aspeto menos positivo compensa face a todos os outr
 **Contexto do problema**
 
 No design antigo da classe Model, esta era responsável por gerir o estado do jogo e o movimento do herói, mas também por toda a lógica de carregamento do mapa e inicialização das entidades (Herói, Saída, Inimigos, Moedas).
-Na estrutura do Model antigo o problema residia nos métodos loadMap() e initializeEntities() (sublinhados no ficheiro old_menu.txt em anexo FALTA ISTO).
+Na estrutura do Model antigo o problema residia nos métodos loadMap() e initializeEntities() 
+´´´private void loadMap(String resourcePath) {
+        try (InputStream is = getClass().getResourceAsStream(resourcePath)) {
+            if (is == null) {
+                throw new RuntimeException("Mapa não encontrado: " + resourcePath);}
+
+            BufferedReader br = new BufferedReader(new InputStreamReader(is));
+
+            List<String> lines = new ArrayList<>();
+            String line;
+
+
+            while ((line = br.readLine()) != null) {
+                lines.add(line);
+                width = Math.max(width, line.length());}
+
+            height = lines.size();
+            map = new char[height][width];
+
+
+            for (int y = 0; y < height; y++) {
+                String row = lines.get(y);
+                for (int x = 0; x < width; x++) {
+                    if (x < row.length()) {
+                        map[y][x] = row.charAt(x);
+                    } else {
+                        map[y][x] = ' '; // fora do texto -> vazio
+                    }}}
+
+         catch (IOException e) {
+            throw new RuntimeException("Erro ao carregar o mapa", e);}}```
 
 Violação do SRP (Single Responsibility Principle): a classe Model acumulava as responsabilidades de gestão do jogo e de criação e configuração inicial da arena; qualquer alteração no formato do mapa ou na forma como as entidades eram criadas forçava a modificação da classe Model.
 
