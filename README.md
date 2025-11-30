@@ -188,6 +188,27 @@ Na estrutura do Model antigo o problema residia nos métodos loadMap() e initial
 
          catch (IOException e) {
             throw new RuntimeException("Erro ao carregar o mapa", e);}} 
+            
+
+             private void initializeEntities() {
+        coins = new ArrayList<>();
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                char c = map[y][x];
+
+                if (c == '@') {
+                    hero = new Hero(new Position(x, y));
+                    map[y][x] = ' '; }
+
+                if (c == 'X') {
+                    exit = new Position(x, y);
+                    map[y][x] = ' ';}
+                    
+                if (c == 'E') {
+                    enemies.add(new Enemy(new Position(x, y)));}
+
+                if (c == 'C') {
+                    coins.add(new Coins(new Position(x, y)));}}}}
 
 Violação do SRP (Single Responsibility Principle): a classe Model acumulava as responsabilidades de gestão do jogo e de criação e configuração inicial da arena; qualquer alteração no formato do mapa ou na forma como as entidades eram criadas forçava a modificação da classe Model.
 
