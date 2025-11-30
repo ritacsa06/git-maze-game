@@ -107,9 +107,10 @@ MODEL(M)
 -[Entity](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/160c78c24f7c1fae00a52b47646b69618952bc46/src/main/java/model/entities/Entity.java
 )
 
--[ArenaFactory](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/f77fd3a953e640b008836fa069fe5dd2f1956d4e/src/main/java/model/arena/ArenaFactory.java))
+-[ArenaFactory](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/f77fd3a953e640b008836fa069fe5dd2f1956d4e/src/main/java/model/arena/ArenaFactory.java)
 
 -[ArenaLoader](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/f77fd3a953e640b008836fa069fe5dd2f1956d4e/src/main/java/model/arena/ArenaLoader.java)
+
 
 
 VIEW(V)
@@ -117,12 +118,15 @@ VIEW(V)
 -[GameView]()
 
 
+
 CONTROLLER(C)
 
 -[Controller]()
 
 
+
 Arranque
+
 -[Application]()
 
 
