@@ -157,7 +157,7 @@ Contudo, neste projeto, este aspeto menos positivo compensa face a todos os outr
 
 No design antigo da classe Model, esta era responsável por gerir o estado do jogo e o movimento do herói, mas também por toda a lógica de carregamento do mapa e inicialização das entidades (Herói, Saída, Inimigos, Moedas).
 Na estrutura do Model antigo o problema residia nos métodos loadMap() e initializeEntities() 
-´´´ private void loadMap(String resourcePath) {
+``` private void loadMap(String resourcePath) {
         try (InputStream is = getClass().getResourceAsStream(resourcePath)) {
             if (is == null) {
                 throw new RuntimeException("Mapa não encontrado: " + resourcePath);}
