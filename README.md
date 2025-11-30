@@ -42,6 +42,6 @@ Adicionar múltiplos níveis: Serão adicionados novos níveis (como level2.txt 
 
 Mostrar pontuação: No ecrã haverá um contador em percentagem das moedas recolhidas pelo jogador.
 
-Menu inicial e outputs face ao desempenho do jogador: Existirá um menu inicial com as opções de iniciar o jogo ou sair do jogo, e duas mensagens escritas no ecrã, uma para quando o jogador ganha e outra para quando o jogador perde
+Menu inicial e outputs face ao desempenho do jogador: Existirá um menu inicial com as opções de iniciar o jogo ou sair do jogo, e duas mensagens escritas no ecrã, uma para quando o jogador perde e outra para quando o jogador ganha. As duas últimas também terão botões interativos que permitem tentar de novo o nível e sair do jogo ou repeti-lo, respetivamente. 
 ![menu](https://github.com/user-attachments/assets/95e23c20-2a18-496e-b9f5-ecef3b9b1d41)
 
