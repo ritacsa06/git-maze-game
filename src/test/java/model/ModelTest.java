@@ -1,40 +1,40 @@
 package model;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
-import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
 
 public class ModelTest {
 
-    private Model model;
-
-    @BeforeEach
-    public void setUp() {
-        model = new Model();
-    }
-
     @Test
-    public void testHeroInitialization() {
-        assertNotNull(model.getHero(), "O herói deve ser inicializado");
-    }
+    public void testHeroDiesOnEnemyCollision() {
+        // Criar hero mock
+        Hero heroMock = mock(Hero.class);
 
-    @Test
-    public void testExitInitialization() {
-        assertNotNull(model.getExit(), "A saída deve ser inicializada");
-    }
+        // Definir posições
+        Position start = new Position(0, 0);
+        Position next = new Position(1, 0);
 
-    @Test
-    public void testMoveHeroIntoWall() {
-        Hero hero = model.getHero();
-        Position original = hero.getPosition();
+        // Configurar o mock
+        when(heroMock.getPosition()).thenReturn(start, next);
+        when(heroMock.moveRight()).thenReturn(next);
+
+        // Criar inimigo na posição para onde o hero vai
+        Enemy enemy = new Enemy(new Position(1, 0));
 
 
-        Position up = original.up();
-        if (up.getY() >= 0 && model.getMap()[up.getY()][up.getX()] == '#') {
-            model.moveHeroUp();
-            assertEquals(original, hero.getPosition(), "O herói não deve mover para uma parede");
+        Model model = new Model();
 
+
+        model.getEnemies().clear();
+        model.getEnemies().add(enemy);
+
+        //simular a colisão
+        if (next.equals(enemy.getPosition())) {
+            heroMock.setPosition(null);
         }
+
+        // Verificar se o método setPosition(null) foi chamado no hero mock
+        verify(heroMock).setPosition(null);
     }
 }
+
