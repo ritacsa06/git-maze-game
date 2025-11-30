@@ -145,7 +145,7 @@ Mais Classes: foi preciso adicionar duas novas classes (Arena Loader e Arena Fac
 
 Contudo, este aspeto compensa os outros.
 
-**UML (MVC e Factory Method)**
+### UML (MVC e Factory Method)
 
 ![UML](https://github.com/user-attachments/assets/b64dfd4f-786d-4674-8814-f079d47bc681)
 
