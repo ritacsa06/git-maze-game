@@ -112,22 +112,22 @@ MODEL(M)
 -[ArenaLoader](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/f77fd3a953e640b008836fa069fe5dd2f1956d4e/src/main/java/model/arena/ArenaLoader.java)
 
 
-
 VIEW(V)
 
--[GameView]()
-
+-[GameView](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/ec781f021689b459cf956bc28a5746ca64996ca0/src/main/java/view/GameView.java
+)
 
 
 CONTROLLER(C)
 
--[Controller]()
-
+-[Controller](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/ec781f021689b459cf956bc28a5746ca64996ca0/src/main/java/control/Controller.java
+)
 
 
 Arranque
 
--[Application]()
+-[Application](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/ec781f021689b459cf956bc28a5746ca64996ca0/src/main/java/Application.java
+)
 
 
 
