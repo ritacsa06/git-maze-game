@@ -61,7 +61,9 @@ Menu inicial e outputs face ao desempenho do jogador: existirá um menu inicial 
 ## DESIGN:
 
 ### MVC
-
+Como Gerar os Relatórios de Teste Rapidamente (Java/Maven)Para obter rapidamente os relatórios de Cobertura de Código (JaCoCo) e Testes de Mutação (PIT), se o seu projeto for em Java e utilizar o Maven, a maneira mais rápida é seguir estes passos e adicionar os plugins necessários ao seu ficheiro pom.xml.1. 📊 Cobertura de Código com JaCoCoO JaCoCo é o plugin mais comum para gerar relatórios de cobertura em projetos Maven.Passo a Passo Rápido:Adicionar o Plugin JaCoCo: Certifique-se de que o plugin JaCoCo está no seu pom.xml (dentro da secção <build>).Dica: O objetivo principal aqui é a secção <reportSet> que gera o relatório HTML.Correr os Testes e Gerar o Relatório: Abra a linha de comandos na pasta raiz do seu projeto e execute o comando:Bashmvn clean verify jacoco:report
+verify executa os testes unitários.jacoco:report gera o relatório HTML a partir do que foi executado.Obter a Captura de Ecrã:O relatório será gerado na pasta: target/site/jacoco/index.html.Abra esse ficheiro no seu browser.Tire uma captura de ecrã do sumário (index.html) para preencher a secção Cobertura de Código.2. 🧬 Testes de Mutação com PIT (Program-Infection Testing)O PIT é a ferramenta padrão em Java para testes de mutação.Passo a Passo Rápido:Adicionar o Plugin PIT: Adicione o plugin PIT ao seu pom.xml (na secção <build> ou <reporting>).Correr os Testes de Mutação: Na linha de comandos, execute:Bashmvn org.pitest:pitest-maven:mutationCoverage
+Este comando irá correr os seus testes, inserir os mutantes, e determinar quais foram "mortos". Atenção: Pode demorar mais tempo do que a execução normal dos testes.Obter o Link para o Relatório:O relatório final será gerado na pasta: target/pit-reports/YYYYMMDDHHMM/index.html (onde YYYYMMDDHHMM é a data/hora da execução).Abra o index.html. O Mutation Score estará no topo.Para obter um link, a forma mais simples é colocar toda a pasta pit-reports no seu repositório GitHub e usar o link direto para o ficheiro index.html na vista do GitHub, ou publicar no GitHub Pages se souber como configurar rapidamente.🛠️ Como Preencher o seu RelatórioAssim que tiver os resultados, preencha o seu modelo:SecçãoOnde encontrar o valorScreenshot of coverage reportA imagem tirada do target/site/jacoco/index.html.[XX]% em linhas de códigoValor de Instruction/Line Coverage do JaCoCo.[YY]% em branchesValor de Branch Coverage do JaCoCo.Link to mutation testing reportO link para o ficheiro index.html na pasta target/pit-reports/.[ZZ]%O Mutation Score do relatório PIT.Exemplo de Redação Final:A cobertura total do projeto é de 87% em linhas de código e 80% em branches (ramificações). Este resultado indica que a maioria da lógica essencial está coberta pelos testes.O Mutation Score (Taxa de Morte de Mutantes) alcançado foi de 92%, o que demonstra que os testes são robustos e capazes de identificar a maioria dos erros introduzidos no código.Precisa de ajuda para encontrar o código exato do pom.xml para incluir o JaCoCo e o PIT, ou quer que eu crie um snippet para adicionar ao seu relatório final?
 **Contexto do problema**
 
 Na pesquisa realizada sobre design patterns, deparamo-nos com um exemplo bastante utilizado, tanto no projeto “Hero” desenvolvido em aula, como em trabalhos de alunos de anos anteriores. Estamos a falar do design pattern MVC, que faz com que a lógica do jogo, o output visual e o controlo dos inputs, fiquem organizados em vez de todos no mesmo sítio. Se estes se encontrassem todos na mesma estrutura,  violariam o Princípio da Responsabilidade Única. Este princípio defende que cada classe deve ser responsável por uma única função, resultando num código mais fácil de manter, testar e reutilizar.
@@ -261,7 +263,7 @@ Contudo, este aspeto compensa os outros.
 ![UML](https://github.com/user-attachments/assets/b64dfd4f-786d-4674-8814-f079d47bc681)
 
 
-## Coding Smells
+## CODING SMELLS
 
 **1.** Nomenclatura Inconsistente: 
 
@@ -283,7 +285,21 @@ A classe Controller está demasiada acoplada aos detalhes de implementação do 
 O game loop no método start() do Controller está a misturar várias responsabilidades num único método muito extenso. Este método tornará dificil o restante desenvolvimento do jogo, como quando quisermos adicionar estados ao mesmo (ex:menu,pausa, game over screen). A solução será implementar um game loop estruturado com fases claras ou até mesmo usar o design pattern State para gerir diferentes estados do jogo.
 
 
+## TESTES
 
+![coverage_report]("https://github.com/user-attachments/assets/0445a06a-4913-48b9-a5cd-1d426cd15188")
+
+
+## AUTO-AVALIAÇÃO
+
+O trabalho foi distríbuido igualmente pelas 3 membros do grupo. Trabalhamos muito bem juntas e completámos todas as tarefas com eficiência.
+Apesar de na prática termos feito coisas diferentes, todas as partes do trabalho foram realizadas com a aprovação e acompanhamento das restantes membros.
+
+-Ariana Costa: 33,33%
+
+-Madalena Rodrigues: 33,33%
+
+-Rita Alves: 33,33%
 
 
 
