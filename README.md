@@ -29,8 +29,12 @@ Mensagens de vitória/derrota : O jogo exibe no terminal "GAME OVER!" ao perder 
 
 Planned feautures:
 
-Movimento dos inimigos: Os inimgos vão apresentar um movimento perpétuo de cima/baixo ou de esquerda/direita
+Movimento dos inimigos: Os inimigos vão apresentar um movimento perpétuo de cima/baixo ou de esquerda/direita
+
+
 ![Enimigos a mover-se](https://i.picasion.com/pic92/cd7e8931a0761db2b81c972ecf588ef8.gif)
+
+
 
 Condição de saída: O jogador só consegue sair do labirinto após apanhar todas as moedas e responder à charada final.
 
