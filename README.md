@@ -290,6 +290,7 @@ O game loop no método start() do Controller está a misturar várias responsabi
 <img width="1604" height="419" alt="testes" src="https://github.com/user-attachments/assets/cba8b80f-1b35-48dc-aa16-be5c7ef9e41d" />
 
 
+<img width="889" height="525" alt="testes2" src="https://github.com/user-attachments/assets/6443f77f-6e16-4019-ab60-37956c63dc86" />
 
 
 
