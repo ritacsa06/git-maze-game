@@ -10,7 +10,6 @@ import view.GameView;
 import java.io.IOException;
 
 public class Controller {
-    private final Model model;
     private final GameView view;
     private GameState state;
     private boolean running = true;
@@ -21,6 +20,7 @@ public class Controller {
         this.view = view;
         this.state = new MenuState(view);
         this.lastEnemyMoveTime = System.currentTimeMillis();
+        this.state = new MenuState(view);
     }
 
     public void start() throws IOException {
@@ -29,12 +29,15 @@ public class Controller {
         while (running) {
             long currentTime = System.currentTimeMillis();
 
+            Model model;
             if (currentTime - lastEnemyMoveTime >= ENEMY_MOVE_INTERVAL) {
                 model.updateEnemies();
                 lastEnemyMoveTime = currentTime;
             }
             view.draw(model);
             state.draw(view);
+
+
 
             KeyStroke key = view.readInput();
             if (key == null) continue;
@@ -80,7 +83,7 @@ public class Controller {
         }
 
         view.close();
-
     }
+}
 
 }
