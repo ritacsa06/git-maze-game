@@ -16,6 +16,7 @@ import java.io.IOException;
 public class GameView {
     private final Screen screen;
     private final TextGraphics graphics;
+    private final RiddleView riddleView = new RiddleView();
 
     public GameView(int width, int height) throws IOException {
         // configurar tamanho do terminal
@@ -34,7 +35,11 @@ public class GameView {
         this.graphics = screen.newTextGraphics();
     }
 
-    public void draw(Model model) throws IOException {
+    public void draw(
+            Model model,
+            boolean showingRiddle,
+            String riddleAnswer
+    ) throws IOException {
         screen.clear();
 
         char[][] map = model.getMap();
@@ -68,6 +73,18 @@ public class GameView {
         // Desenhar o herói
         Position heroPos = model.getHero().getPosition();
         graphics.putString(heroPos.getX(), heroPos.getY(), "@");
+
+        if (showingRiddle) {
+            TerminalSize size = screen.getTerminalSize();
+
+            riddleView.draw(
+                    graphics,
+                    model,
+                    riddleAnswer,
+                    size.getColumns(),
+                    size.getRows()
+            );
+        }
 
         screen.refresh();
     }

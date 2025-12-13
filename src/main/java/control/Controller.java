@@ -2,6 +2,8 @@ package control;
 
 import model.Model;
 import view.GameView;
+import model.conditions.RiddleCondition;
+
 
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
@@ -11,19 +13,31 @@ import java.io.IOException;
 public class Controller {
     private final Model model;
     private final GameView view;
+    private final RiddleController riddleController;
     private boolean running = true;
 
     public Controller(Model model, GameView view) {
         this.model = model;
         this.view = view;
+        this.riddleController = new RiddleController(model);
     }
 
     public void start() throws IOException {
         while (running) {
-            view.draw(model);
+            view.draw(
+                    model,
+                    riddleController.isActive(),
+                    riddleController.getAnswer()
+            );
 
             KeyStroke key = view.readInput();
             if (key == null) continue; // segurança
+
+            if (riddleController.isActive()) {
+                riddleController.handleInput(key);
+                continue;
+            }
+
             KeyType type = key.getKeyType();
 
             if (key.getKeyType() == KeyType.EOF) running = false;
@@ -41,14 +55,25 @@ public class Controller {
                 continue;
             }
 
-            // vitória (opcional: por agora só termina)
-            if (model.hasWon()) {
-                System.out.println("YOU WIN!");
-                running = false;
-            }
+            if (model.isAtExit()) {
 
-            // mais tarde: mover herói, atualizar modelo, etc.
-        }
+                if (model.allCoinsCollected()) {
+                    RiddleCondition riddleCondition = model.getRiddleCondition();
+
+                    if (riddleCondition != null && !riddleCondition.canExit(model)) {
+                        if (!riddleController.isActive()) {
+                            riddleController.startRiddle();
+                        }
+                    } else {
+
+                        System.out.println("YOU WIN!");
+                        running = false;
+                    }
+                } else {
+
+                    System.out.println("You still have coins to collect!");
+                }
+            }}
 
         view.close();
     }
