@@ -15,6 +15,7 @@ public class Model {
 
         char[][] map = loader.loadMap("/level1.txt");
         arena = factory.createArena(map);
+
     }
 
     public Hero getHero() { return arena.getHero(); }
@@ -81,5 +82,20 @@ public class Model {
         Position heroPos = arena.getHero().getPosition();
         if (heroPos == null) return false;
         return heroPos.equals(arena.getExit());
+    }
+
+    public Arena getArena() {
+        return arena;
+    }
+
+    public void updateEnemies() {
+        for (Enemy enemy : arena.getEnemies()) {
+            if (enemy.getMovementStrategy() != null) {
+                Position nextPos = enemy.getMovementStrategy()
+                        .getNextPosition(enemy, arena);
+                enemy.setPosition(nextPos);
+            }
+        }
+        checkEnemyCollision();
     }
 }

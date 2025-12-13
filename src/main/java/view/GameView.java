@@ -47,8 +47,10 @@ public class GameView {
 
         char[][] map = model.getMap();
 
+        // Desenhar o mapa (paredes, inimigos, chão)
         for (int y = 0; y < map.length; y++) {
             for (int x = 0; x < map[y].length; x++) {
+
                 char c = map[y][x];
 
                 if (c == '#') {
@@ -78,6 +80,13 @@ public class GameView {
             graphics.putString(pos.getX(), pos.getY(), "C");
         }
 
+        // Desenhar inimigos
+        for (var enemy : model.getEnemies()) {
+            Position pos = enemy.getPosition();
+            graphics.putString(pos.getX(), pos.getY(), "E");
+        }
+
+        // Desenhar o herói
         // herói (pode morrer -> null)
         Position heroPos = model.getHero().getPosition();
         if (heroPos != null) {
@@ -94,5 +103,9 @@ public class GameView {
 
     public void close() throws IOException {
         screen.close();
+    }
+
+    public KeyStroke pollInput() throws IOException {
+        return screen.pollInput();
     }
 }

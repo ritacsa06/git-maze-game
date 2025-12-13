@@ -18,6 +18,8 @@ public class ModelTest {
         model = new Model();
     }
 
+
+
     @Test
     public void testModelInitialization() {
         assertNotNull(model.getHero());

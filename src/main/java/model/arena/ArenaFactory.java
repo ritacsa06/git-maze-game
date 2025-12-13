@@ -2,6 +2,7 @@ package model.arena;
 
 import model.entities.*;
 import java.util.*;
+import model.strategy.*;
 
 public class ArenaFactory {
 
@@ -23,7 +24,11 @@ public class ArenaFactory {
                         arena.setExit(new Position(x, y));
                         map[y][x] = ' ';
                     }
-                    case 'E' -> arena.getEnemies().add(new Enemy(new Position(x, y)));
+                    case 'E' -> {
+                        EnemyMovement strategy = new RandomMovement();
+                        arena.getEnemies().add(new Enemy(new Position(x, y), strategy));
+                        map[y][x] = ' ';
+                    }
                     case 'C' -> arena.getCoins().add(new Coins(new Position(x, y)));
                 }
             }
