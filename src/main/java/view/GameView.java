@@ -1,6 +1,7 @@
 package view;
 
 import com.googlecode.lanterna.TerminalSize;
+import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
@@ -18,7 +19,6 @@ public class GameView {
     private final TextGraphics graphics;
 
     public GameView(int width, int height) throws IOException {
-        // configurar tamanho do terminal
         TerminalSize size = new TerminalSize(width, height);
 
         Terminal terminal = new DefaultTerminalFactory()
@@ -27,47 +27,63 @@ public class GameView {
 
         this.screen = new TerminalScreen(terminal);
 
-        screen.setCursorPosition(null); // esconder cursor
-        screen.startScreen();           // iniciar ecrã
+        screen.setCursorPosition(null);
+        screen.startScreen();
         screen.doResizeIfNecessary();
 
         this.graphics = screen.newTextGraphics();
     }
 
+    // helpers para estados (menu/end)
+    public TextGraphics getGraphics() { return graphics; }
+    public void clear() throws IOException { screen.clear(); }
+    public void refresh() throws IOException { screen.refresh(); }
+
     public void draw(Model model) throws IOException {
         screen.clear();
 
+        // fundo sempre preto (evita “vazar” cores de outros states)
+        graphics.setBackgroundColor(TextColor.Factory.fromString("#000000"));
+
         char[][] map = model.getMap();
 
-        // Desenhar o mapa (paredes, inimigos, chão)
         for (int y = 0; y < map.length; y++) {
             for (int x = 0; x < map[y].length; x++) {
-
                 char c = map[y][x];
 
                 if (c == '#') {
-                    graphics.putString(x, y, "#");   // parede
+                    graphics.setForegroundColor(TextColor.Factory.fromString("#66FF66"));
+                    graphics.putString(x, y, "#");
                 } else if (c == 'E') {
-                    graphics.putString(x, y, "E");   // inimigo (se já estiveres a usar)
+                    graphics.setForegroundColor(TextColor.Factory.fromString("#FF5555"));
+                    graphics.putString(x, y, "E");
                 } else {
-                    graphics.putString(x, y, " ");   // chão vazio
+                    // chão: só “pinta” preto
+                    graphics.putString(x, y, " ");
                 }
             }
         }
 
-        // Desenhar a saída (X) pela posição guardada no Model
+        // saída
         Position exitPos = model.getExit();
         if (exitPos != null) {
+            graphics.setForegroundColor(TextColor.Factory.fromString("#33CCFF"));
             graphics.putString(exitPos.getX(), exitPos.getY(), "X");
         }
+
+        // moedas
+        graphics.setForegroundColor(TextColor.Factory.fromString("#FFFF33"));
         for (var coin : model.getCoins()) {
             Position pos = coin.getPosition();
             graphics.putString(pos.getX(), pos.getY(), "C");
         }
 
-        // Desenhar o herói
+        // herói (pode morrer -> null)
         Position heroPos = model.getHero().getPosition();
-        graphics.putString(heroPos.getX(), heroPos.getY(), "@");
+        if (heroPos != null) {
+            graphics.setForegroundColor(TextColor.Factory.fromString("#FFFFFF"));
+            graphics.putString(heroPos.getX(), heroPos.getY(), "@");
+        }
 
         screen.refresh();
     }
@@ -78,16 +94,5 @@ public class GameView {
 
     public void close() throws IOException {
         screen.close();
-    }
-    public TextGraphics getGraphics() {
-        return graphics;
-    }
-
-    public void clear() throws IOException {
-        screen.clear();
-    }
-
-    public void refresh() throws IOException {
-        screen.refresh();
     }
 }

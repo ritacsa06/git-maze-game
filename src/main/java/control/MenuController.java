@@ -25,10 +25,7 @@ public class MenuController {
         switch (type) {
             case ArrowUp -> selectedIndex = (selectedIndex - 1 + 2) % 2;
             case ArrowDown -> selectedIndex = (selectedIndex + 1) % 2;
-            case Enter -> {
-                if (selectedIndex == 0) pending = startCmd;
-                else pending = exitCmd;
-            }
+            case Enter -> pending = (selectedIndex == 0) ? startCmd : exitCmd;
             case Character -> {
                 if (key.getCharacter() != null && key.getCharacter() == 'q') pending = exitCmd;
             }

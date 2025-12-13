@@ -7,7 +7,6 @@ import java.util.List;
 
 public class Model {
 
-    //Cria a arena e as suas entidades
     private Arena arena;
 
     public Model() {
@@ -17,15 +16,13 @@ public class Model {
         char[][] map = loader.loadMap("/level1.txt");
         arena = factory.createArena(map);
     }
-    //Devolve o q está dentro do level
+
     public Hero getHero() { return arena.getHero(); }
     public Position getExit() { return arena.getExit(); }
     public char[][] getMap() { return arena.getMap(); }
 
     public List<Enemy> getEnemies() { return arena.getEnemies(); }
     public List<Coins> getCoins() { return arena.getCoins(); }
-
-    //Movimento do herói
 
     public void moveHeroUp()    { tryMove(arena.getHero().moveUp()); }
     public void moveHeroDown()  { tryMove(arena.getHero().moveDown()); }
@@ -40,7 +37,6 @@ public class Model {
         }
     }
 
-    //Limites
     private boolean canMove(Position p) {
         char[][] map = arena.getMap();
         int x = p.getX(), y = p.getY();
@@ -51,7 +47,6 @@ public class Model {
         return map[y][x] != '#';
     }
 
-    //Coletar moedas
     private void checkCoins() {
         Hero hero = arena.getHero();
         List<Coins> coins = arena.getCoins();
@@ -65,8 +60,6 @@ public class Model {
         });
     }
 
-
-    //Colisão com inimigo
     private void checkEnemyCollision() {
         for (Enemy e : arena.getEnemies()) {
             if (arena.getHero().getPosition().equals(e.getPosition())) {
@@ -76,24 +69,17 @@ public class Model {
         }
     }
 
-    //Chamado quando colide com inimigo
     private void heroDies() {
         arena.getHero().setPosition(null);
     }
 
-
-    public boolean hasWon() {
-        if (arena.getHero().getPosition() == null) return false;
-        return arena.getHero().getPosition().equals(arena.getExit());
-    }
     public boolean isGameOver() {
         return arena.getHero().getPosition() == null;
     }
+
+    public boolean hasWon() {
+        Position heroPos = arena.getHero().getPosition();
+        if (heroPos == null) return false;
+        return heroPos.equals(arena.getExit());
+    }
 }
-
-
-
-
-
-
-

@@ -1,19 +1,16 @@
 package control.state;
 
 import com.googlecode.lanterna.input.KeyStroke;
-import java.io.IOException;
 import view.GameView;
+
+import java.io.IOException;
 
 public class QuitState implements GameState {
     @Override
-    public void draw(GameView view) throws IOException {
-        // nada
-    }
+    public void draw(GameView view) throws IOException { }
 
     @Override
-    public void handleInput(KeyStroke key) throws IOException {
-        // nada
-    }
+    public void handleInput(KeyStroke key) throws IOException { }
 
     @Override
     public GameState nextState() {

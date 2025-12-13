@@ -32,9 +32,8 @@ public class MenuState implements GameState {
 
     @Override
     public void handleInput(KeyStroke key) throws IOException {
-        // Commands do menu (Command Pattern)
         Command startCmd = () -> next = new PlayState(new Model(), gameView);
-        Command exitCmd = () -> next = new QuitState();
+        Command exitCmd  = () -> next = new QuitState();
 
         menuController.onKey(key, startCmd, exitCmd);
 

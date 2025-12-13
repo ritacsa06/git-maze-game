@@ -16,7 +16,7 @@ public class Controller {
 
     public Controller(GameView view) {
         this.view = view;
-        this.state = new MenuState(view); // estado inicial
+        this.state = new MenuState(view);
     }
 
     public void start() throws IOException {
@@ -26,10 +26,7 @@ public class Controller {
             KeyStroke key = view.readInput();
             if (key == null) continue;
 
-            if (key.getKeyType() == KeyType.EOF) {
-                running = false;
-                break;
-            }
+            if (key.getKeyType() == KeyType.EOF) break;
 
             state.handleInput(key);
             state = state.nextState();

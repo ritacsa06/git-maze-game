@@ -16,8 +16,6 @@ public class PlayState implements GameState {
     private final GameView view;
 
     private GameState next = this;
-
-    // Command Pattern: mapear teclas -> ações
     private final Map<KeyType, Command> commands = new HashMap<>();
 
     public PlayState(Model model, GameView view) {
@@ -32,7 +30,6 @@ public class PlayState implements GameState {
 
     @Override
     public void draw(GameView view) throws IOException {
-        // reaproveita o teu método atual
         view.draw(model);
     }
 
@@ -40,12 +37,8 @@ public class PlayState implements GameState {
     public void handleInput(KeyStroke key) throws IOException {
         if (key == null) return;
 
-        if (key.getKeyType() == KeyType.EOF) {
-            next = new QuitState();
-            return;
-        }
+        if (key.getKeyType() == KeyType.EOF) { next = new QuitState(); return; }
 
-        // sair com q
         if (key.getKeyType() == KeyType.Character && key.getCharacter() != null && key.getCharacter() == 'q') {
             next = new QuitState();
             return;
@@ -54,12 +47,8 @@ public class PlayState implements GameState {
         Command c = commands.get(key.getKeyType());
         if (c != null) c.execute();
 
-        // transições de estado (State Pattern)
-        if (model.isGameOver()) {
-            next = new EndState(view, false);
-        } else if (model.hasWon()) {
-            next = new EndState(view, true);
-        }
+        if (model.isGameOver()) next = new EndState(view, false);
+        else if (model.hasWon()) next = new EndState(view, true);
     }
 
     @Override
