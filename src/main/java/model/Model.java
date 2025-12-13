@@ -2,22 +2,49 @@ package model;
 
 import model.entities.*;
 import model.arena.*;
+import model.levels.*;
+import model.conditions.*;
+import model.riddle.*;
 
 import java.util.List;
 
 public class Model {
 
     private Arena arena;
+    private LevelStrategy currentLevel;
+    private ExitCondition exitConditions;
+    private RiddleCondition riddleCondition;
 
     public Model() {
+        loadLevel(new Level1());
+    }
+
+    public void loadLevel(LevelStrategy level) {
+        this.currentLevel = level;
+
         ArenaLoader loader = new ArenaLoader();
+        char[][] map = loader.loadMap(level.getMapPath());
+
         ArenaFactory factory = new ArenaFactory();
+        this.arena = factory.createArena(map);
+
+        this.exitConditions = level.getExitConditions();
+        this.riddleCondition = findRiddleCondition(exitConditions);
+    }
 
         char[][] map = loader.loadMap("/level1.txt");
         arena = factory.createArena(map);
 
+    private RiddleCondition findRiddleCondition(ExitCondition condition) {
+        if (condition instanceof RiddleCondition) {
+            return (RiddleCondition) condition;
+        }
+        return null;
     }
 
+
+
+    //Devolve o q está dentro do level
     public Hero getHero() { return arena.getHero(); }
     public Position getExit() { return arena.getExit(); }
     public char[][] getMap() { return arena.getMap(); }
@@ -35,8 +62,78 @@ public class Model {
             arena.getHero().setPosition(next);
             checkCoins();
             checkEnemyCollision();
+            if (next.equals(arena.getExit())) {
+                tryExit();
+            }
         }
     }
+    private void tryExit() {
+        // Verifica se tem todas as moedas
+        if (!arena.getCoins().isEmpty()) {
+            return;
+        }
+
+        // Se tem moedas, verifica a charada
+        if (exitConditions.checkAll(this)) {
+            System.out.println("Nível completo!");
+            nextLevel();
+        } else {
+            // Mostra a charada automaticamente
+            showRiddle();
+        }}
+        private void showRiddle() {
+            System.out.println("\n=== RIDDLE ===");
+            System.out.println(currentLevel.getRiddle().getQuestion());
+            // A resposta será pedida no Controller
+        }
+
+    public void nextLevel() {
+        int nextLevelNum = currentLevel.getLevelNumber() + 1;
+
+        switch(nextLevelNum) {
+            case 2:
+                // TODO: Criar Level2Strategy
+                // loadLevel(new Level2Strategy());
+                System.out.println("Level 2 ainda não implementado!");
+                break;
+            case 3:
+                // TODO: Criar Level3Strategy
+                // loadLevel(new Level3Strategy());
+                System.out.println("Level 3 ainda não implementado!");
+                break;
+            default:
+                System.out.println("Parabéns! Completaste todos os níveis!");
+        }
+    }
+
+    public boolean answerRiddle(String answer) {
+        // Verificar se a resposta está correta
+        if (currentLevel.getRiddle().checkAnswer(answer)) {
+            // Marcar a charada como resolvida
+            if (riddleCondition != null) {
+                riddleCondition.solve();
+            }
+            return true;
+        }
+        return false;
+    }
+
+
+public Riddle getCurrentRiddle() {
+    return currentLevel.getRiddle();
+}
+
+public boolean allCoinsCollected() {
+    return arena.getCoins().isEmpty();
+}
+
+public boolean isAtExit() {
+    Position heroPos = arena.getHero().getPosition();
+    if (heroPos == null) return false;
+    return heroPos.equals(arena.getExit());
+}
+
+
 
     private boolean canMove(Position p) {
         char[][] map = arena.getMap();
@@ -76,6 +173,12 @@ public class Model {
 
     public boolean isGameOver() {
         return arena.getHero().getPosition() == null;
+    }
+    public RiddleCondition getRiddleCondition() {
+        if (currentLevel instanceof Level1) { // para cada levelStrategy que tiver riddle
+            return ((Level1) currentLevel).getRiddleCondition();
+        }
+        return null;
     }
 
     public boolean hasWon() {

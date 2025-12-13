@@ -17,6 +17,7 @@ import java.io.IOException;
 public class GameView {
     private final Screen screen;
     private final TextGraphics graphics;
+    private final RiddleView riddleView = new RiddleView();
 
     public GameView(int width, int height) throws IOException {
         TerminalSize size = new TerminalSize(width, height);
@@ -40,6 +41,11 @@ public class GameView {
     public KeyStroke pollInput() throws IOException { return screen.pollInput(); }
 
     public void draw(Model model) throws IOException {
+    public void draw(
+            Model model,
+            boolean showingRiddle,
+            String riddleAnswer
+    ) throws IOException {
         screen.clear();
         graphics.setBackgroundColor(TextColor.Factory.fromString("#000000"));
 
@@ -82,6 +88,18 @@ public class GameView {
         if (exit != null) {
             graphics.setForegroundColor(TextColor.Factory.fromString("#66CCFF"));
             graphics.putString(exit.getX(), exit.getY(), "X");
+        }
+
+        if (showingRiddle) {
+            TerminalSize size = screen.getTerminalSize();
+
+            riddleView.draw(
+                    graphics,
+                    model,
+                    riddleAnswer,
+                    size.getColumns(),
+                    size.getRows()
+            );
         }
 
         screen.refresh();
