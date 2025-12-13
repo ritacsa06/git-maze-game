@@ -34,12 +34,26 @@ public class PlayState implements GameState {
     }
 
     @Override
+
     public void handleInput(KeyStroke key) throws IOException {
+
+        // primeiro: se já morreu, muda logo de estado
+        if (model.isGameOver()) {
+            next = new EndState(view, false);
+            return;
+        }
+
         if (key == null) return;
 
-        if (key.getKeyType() == KeyType.EOF) { next = new QuitState(); return; }
+        if (key.getKeyType() == KeyType.EOF) {
+            next = new QuitState();
+            return;
+        }
 
-        if (key.getKeyType() == KeyType.Character && key.getCharacter() != null && key.getCharacter() == 'q') {
+        if (key.getKeyType() == KeyType.Character &&
+                key.getCharacter() != null &&
+                key.getCharacter() == 'q') {
+
             next = new QuitState();
             return;
         }
@@ -47,12 +61,17 @@ public class PlayState implements GameState {
         Command c = commands.get(key.getKeyType());
         if (c != null) c.execute();
 
-        if (model.isGameOver()) next = new EndState(view, false);
-        else if (model.hasWon()) next = new EndState(view, true);
+        if (model.hasWon()) {
+            next = new EndState(view, true);
+        }
     }
+
 
     @Override
     public GameState nextState() {
         return next;
+    }
+    public Model getModel() {
+        return model;
     }
 }

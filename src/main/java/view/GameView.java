@@ -10,7 +10,7 @@ import com.googlecode.lanterna.screen.Screen;
 import com.googlecode.lanterna.screen.TerminalScreen;
 
 import model.Model;
-import model.entities.Position;
+import model.entities.*;
 
 import java.io.IOException;
 
@@ -26,7 +26,6 @@ public class GameView {
                 .createTerminal();
 
         this.screen = new TerminalScreen(terminal);
-
         screen.setCursorPosition(null);
         screen.startScreen();
         screen.doResizeIfNecessary();
@@ -34,78 +33,61 @@ public class GameView {
         this.graphics = screen.newTextGraphics();
     }
 
-    // helpers para estados (menu/end)
+    // usados pelos states
     public TextGraphics getGraphics() { return graphics; }
     public void clear() throws IOException { screen.clear(); }
     public void refresh() throws IOException { screen.refresh(); }
+    public KeyStroke pollInput() throws IOException { return screen.pollInput(); }
 
     public void draw(Model model) throws IOException {
         screen.clear();
-
-        // fundo sempre preto (evita “vazar” cores de outros states)
         graphics.setBackgroundColor(TextColor.Factory.fromString("#000000"));
 
         char[][] map = model.getMap();
 
-        // Desenhar o mapa (paredes, inimigos, chão)
+        // paredes
+        graphics.setForegroundColor(TextColor.Factory.fromString("#66FF66"));
         for (int y = 0; y < map.length; y++) {
             for (int x = 0; x < map[y].length; x++) {
-
-                char c = map[y][x];
-
-                if (c == '#') {
-                    graphics.setForegroundColor(TextColor.Factory.fromString("#66FF66"));
+                if (map[y][x] == '#') {
                     graphics.putString(x, y, "#");
-                } else if (c == 'E') {
-                    graphics.setForegroundColor(TextColor.Factory.fromString("#FF5555"));
-                    graphics.putString(x, y, "E");
-                } else {
-                    // chão: só “pinta” preto
-                    graphics.putString(x, y, " ");
                 }
             }
         }
 
-        // saída
-        Position exitPos = model.getExit();
-        if (exitPos != null) {
-            graphics.setForegroundColor(TextColor.Factory.fromString("#33CCFF"));
-            graphics.putString(exitPos.getX(), exitPos.getY(), "X");
+        // coins 🟡
+        graphics.setForegroundColor(TextColor.Factory.fromString("#FFD700"));
+        for (Coins c : model.getCoins()) {
+            Position p = c.getPosition();
+            graphics.putString(p.getX(), p.getY(), "C");
         }
 
-        // moedas
-        graphics.setForegroundColor(TextColor.Factory.fromString("#FFFF33"));
-        for (var coin : model.getCoins()) {
-            Position pos = coin.getPosition();
-            graphics.putString(pos.getX(), pos.getY(), "C");
+        // inimigos 🔴
+        graphics.setForegroundColor(TextColor.Factory.fromString("#FF3333"));
+        for (Enemy e : model.getEnemies()) {
+            Position p = e.getPosition();
+            graphics.putString(p.getX(), p.getY(), "E");
         }
 
-        // Desenhar inimigos
-        for (var enemy : model.getEnemies()) {
-            Position pos = enemy.getPosition();
-            graphics.putString(pos.getX(), pos.getY(), "E");
-        }
-
-        // Desenhar o herói
-        // herói (pode morrer -> null)
-        Position heroPos = model.getHero().getPosition();
-        if (heroPos != null) {
+        // herói ⚪
+        Hero hero = model.getHero();
+        if (hero != null && hero.getPosition() != null) {
             graphics.setForegroundColor(TextColor.Factory.fromString("#FFFFFF"));
-            graphics.putString(heroPos.getX(), heroPos.getY(), "@");
+            Position p = hero.getPosition();
+            graphics.putString(p.getX(), p.getY(), "@");
+        }
+
+        // saída 🟢
+        Position exit = model.getExit();
+        if (exit != null) {
+            graphics.setForegroundColor(TextColor.Factory.fromString("#66CCFF"));
+            graphics.putString(exit.getX(), exit.getY(), "X");
         }
 
         screen.refresh();
     }
 
-    public KeyStroke readInput() throws IOException {
-        return screen.readInput();
-    }
-
     public void close() throws IOException {
         screen.close();
-    }
-
-    public KeyStroke pollInput() throws IOException {
-        return screen.pollInput();
     }
 }
