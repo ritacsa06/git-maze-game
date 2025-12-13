@@ -1,53 +1,40 @@
 package control;
 
-import model.Model;
-import view.GameView;
-
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
+import control.state.GameState;
+import control.state.MenuState;
+import control.state.QuitState;
+import view.GameView;
 
 import java.io.IOException;
 
 public class Controller {
-    private final Model model;
     private final GameView view;
+    private GameState state;
     private boolean running = true;
 
-    public Controller(Model model, GameView view) {
-        this.model = model;
+    public Controller(GameView view) {
         this.view = view;
+        this.state = new MenuState(view); // estado inicial
     }
 
     public void start() throws IOException {
         while (running) {
-            view.draw(model);
+            state.draw(view);
 
             KeyStroke key = view.readInput();
-            if (key == null) continue; // segurança
-            KeyType type = key.getKeyType();
+            if (key == null) continue;
 
-            if (key.getKeyType() == KeyType.EOF) running = false;
-            if (key.getKeyType() == KeyType.Character && key.getCharacter() == 'q')
+            if (key.getKeyType() == KeyType.EOF) {
                 running = false;
-            // movimento com as setas
-            if (type == KeyType.ArrowUp)    model.moveHeroUp();
-            if (type == KeyType.ArrowDown)  model.moveHeroDown();
-            if (type == KeyType.ArrowLeft)  model.moveHeroLeft();
-            if (type == KeyType.ArrowRight) model.moveHeroRight();
-
-            if (model.getHero().getPosition() == null) {
-                System.out.println("GAME OVER!");
-                running = false;
-                continue;
+                break;
             }
 
-            // vitória (opcional: por agora só termina)
-            if (model.hasWon()) {
-                System.out.println("YOU WIN!");
-                running = false;
-            }
+            state.handleInput(key);
+            state = state.nextState();
 
-            // mais tarde: mover herói, atualizar modelo, etc.
+            if (state instanceof QuitState) running = false;
         }
 
         view.close();

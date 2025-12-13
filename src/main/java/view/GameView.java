@@ -79,4 +79,15 @@ public class GameView {
     public void close() throws IOException {
         screen.close();
     }
+    public TextGraphics getGraphics() {
+        return graphics;
+    }
+
+    public void clear() throws IOException {
+        screen.clear();
+    }
+
+    public void refresh() throws IOException {
+        screen.refresh();
+    }
 }

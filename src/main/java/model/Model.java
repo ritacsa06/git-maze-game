@@ -83,7 +83,11 @@ public class Model {
 
 
     public boolean hasWon() {
+        if (arena.getHero().getPosition() == null) return false;
         return arena.getHero().getPosition().equals(arena.getExit());
+    }
+    public boolean isGameOver() {
+        return arena.getHero().getPosition() == null;
     }
 }
 
