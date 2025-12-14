@@ -20,10 +20,7 @@ public class GameView {
     private final RiddleView riddleView = new RiddleView();
 
     public GameView(int width, int height) throws IOException {
-        TerminalSize size = new TerminalSize(width, height);
-        Terminal terminal = new DefaultTerminalFactory()
-                .setInitialTerminalSize(size)
-                .createTerminal();
+        Terminal terminal = new DefaultTerminalFactory().createTerminal();
 
         this.screen = new TerminalScreen(terminal);
         screen.setCursorPosition(null);
@@ -34,6 +31,9 @@ public class GameView {
     }
 
     public TextGraphics getGraphics() { return graphics; }
+    public TerminalSize getTerminalSize() {
+        return screen.getTerminalSize();
+    }
     public void clear() throws IOException { screen.clear(); }
     public void refresh() throws IOException { screen.refresh(); }
 
@@ -49,17 +49,30 @@ public class GameView {
     }
 
     public void draw(Model model, boolean showingRiddle, String riddleAnswer) throws IOException {
+
+        screen.doResizeIfNecessary();
+        TerminalSize size = screen.getTerminalSize();
+
+
         screen.clear();
         graphics.setBackgroundColor(TextColor.Factory.fromString("#000000"));
 
         char[][] map = model.getMap();
 
+        int mapWidth = map[0].length;
+        int mapHeight = map.length;
+
+
+        int offsetX = (size.getColumns() - mapWidth) / 2;
+        int offsetY = (size.getRows() - mapHeight) / 2;
+
         // paredes (verde)
         graphics.setForegroundColor(TextColor.Factory.fromString("#66FF66"));
         for (int y = 0; y < map.length; y++) {
             for (int x = 0; x < map[y].length; x++) {
-                if (map[y][x] == '#') graphics.putString(x, y, "#");
-                else graphics.putString(x, y, " ");
+                if (map[y][x] == '#')  graphics.putString(offsetX + x, offsetY + y, "#");
+                else
+                    graphics.putString(offsetX + x, offsetY + y, " ");
             }
         }
 
@@ -67,14 +80,14 @@ public class GameView {
         graphics.setForegroundColor(TextColor.Factory.fromString("#FFD700"));
         for (Coins c : model.getCoins()) {
             Position p = c.getPosition();
-            graphics.putString(p.getX(), p.getY(), "C");
+            graphics.putString(offsetX + p.getX(), offsetY + p.getY(), "C");
         }
 
         // inimigos (vermelhos)
         graphics.setForegroundColor(TextColor.Factory.fromString("#FF3333"));
         for (Enemy e : model.getEnemies()) {
             Position p = e.getPosition();
-            graphics.putString(p.getX(), p.getY(), "E");
+            graphics.putString(offsetX + p.getX(), offsetY + p.getY(), "E");
         }
 
         // herói (branco) — não desenha se morreu
@@ -82,21 +95,26 @@ public class GameView {
         if (hero != null && hero.getPosition() != null) {
             graphics.setForegroundColor(TextColor.Factory.fromString("#FFFFFF"));
             Position p = hero.getPosition();
-            graphics.putString(p.getX(), p.getY(), "@");
+            graphics.putString(offsetX + p.getX(), offsetY + p.getY(), "@");
         }
 
         // saída (azul clarinho)
         Position exit = model.getExit();
         if (exit != null) {
             graphics.setForegroundColor(TextColor.Factory.fromString("#66CCFF"));
-            graphics.putString(exit.getX(), exit.getY(), "X");
+            graphics.putString(offsetX + exit.getX(), offsetY + exit.getY(), "X");
         }
 
-        // overlay da riddle por cima do jogo
         if (showingRiddle) {
-            TerminalSize size = screen.getTerminalSize();
-            riddleView.draw(graphics, model, riddleAnswer, size.getColumns(), size.getRows());
+            riddleView.draw(
+                    graphics,
+                    model,
+                    riddleAnswer,
+                    size.getColumns(),
+                    size.getRows()
+            );
         }
+
 
         screen.refresh();
     }
@@ -105,3 +123,4 @@ public class GameView {
         screen.close();
     }
 }
+
