@@ -34,10 +34,8 @@ public class PlayState implements GameState {
     }
 
     @Override
-
     public void handleInput(KeyStroke key) throws IOException {
-
-        // primeiro: se já morreu, muda logo de estado
+        // se já morreu, termina
         if (model.isGameOver()) {
             next = new EndState(view, false);
             return;
@@ -45,15 +43,9 @@ public class PlayState implements GameState {
 
         if (key == null) return;
 
-        if (key.getKeyType() == KeyType.EOF) {
-            next = new QuitState();
-            return;
-        }
+        if (key.getKeyType() == KeyType.EOF) { next = new QuitState(); return; }
 
-        if (key.getKeyType() == KeyType.Character &&
-                key.getCharacter() != null &&
-                key.getCharacter() == 'q') {
-
+        if (key.getKeyType() == KeyType.Character && key.getCharacter() != null && key.getCharacter() == 'q') {
             next = new QuitState();
             return;
         }
@@ -61,10 +53,11 @@ public class PlayState implements GameState {
         Command c = commands.get(key.getKeyType());
         if (c != null) c.execute();
 
-        if (model.hasWon()) {
-            next = new EndState(view, true);
-        }
+        // ⚠️ NÃO FAZES win aqui, porque a riddle é tratada no Controller
     }
+
+
+
 
 
     @Override
@@ -74,4 +67,6 @@ public class PlayState implements GameState {
     public Model getModel() {
         return model;
     }
+
+
 }

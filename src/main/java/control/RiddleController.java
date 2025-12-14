@@ -14,7 +14,10 @@ public class RiddleController {
         this.model = model;
     }
 
-    // Ativar a charada
+    public Model getModel() {
+        return model;
+    }
+
     public void startRiddle() {
         active = true;
         answer.setLength(0);
@@ -28,20 +31,20 @@ public class RiddleController {
         return answer.toString();
     }
 
-    // Processar input enquanto a riddle está ativa
     public void handleInput(KeyStroke key) {
+        if (key == null) return;
+
         KeyType type = key.getKeyType();
 
-        if (type == KeyType.Character) {
+        if (type == KeyType.Character && key.getCharacter() != null) {
             answer.append(key.getCharacter());
 
         } else if (type == KeyType.Backspace) {
-            if (answer.length() > 0)
-                answer.deleteCharAt(answer.length() - 1);
+            if (answer.length() > 0) answer.deleteCharAt(answer.length() - 1);
 
         } else if (type == KeyType.Enter) {
             if (model.answerRiddle(answer.toString())) {
-                active = false; // sucesso
+                active = false;
             }
             answer.setLength(0);
 
