@@ -6,12 +6,6 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 
 public class MenuView {
 
-    private static final int SCREEN_W = 51;
-    private static final int SCREEN_H = 15;
-
-    private static final int CARD_W = 26;
-    private static final int CARD_H = 9;
-
     // cores
     private static final TextColor BG      = TextColor.Factory.fromString("#000000");
     private static final TextColor BORDER  = TextColor.Factory.fromString("#B04CFF"); // roxo
@@ -22,45 +16,55 @@ public class MenuView {
     private static final TextColor BTN_HI_TXT = TextColor.Factory.fromString("#000000");
     private static final TextColor HINT    = TextColor.Factory.fromString("#AAAAAA");
 
-    public void draw(TextGraphics g, int selectedIndex) {
-        // fundo sempre preto
+    // ✅ agora o card escala com o terminal
+    public void draw(TextGraphics g, int selectedIndex, int cols, int rows) {
         g.setBackgroundColor(BG);
         g.setForegroundColor(TITLE);
         g.fill(' ');
 
-        int cardX = (SCREEN_W - CARD_W) / 2;
-        int cardY = 1;
+        // card maior: ocupa boa parte do ecrã, com limites
+        int cardW = clamp(cols - 10, 34, 64);
+        int cardH = clamp(rows - 8,  11, 18);
 
-        drawCard(g, cardX, cardY, CARD_W, CARD_H, BORDER);
+        int cardX = Math.max(0, (cols - cardW) / 2);
+        int cardY = Math.max(0, (rows - cardH) / 2);
 
-        int cx = cardX + CARD_W / 2;
+        drawCard(g, cardX, cardY, cardW, cardH, BORDER);
 
-        // título e subtítulo
+        int cx = cardX + cardW / 2;
+
+        // título grande (duas linhas, fica mais “maior”)
         g.setForegroundColor(TITLE);
-        putCentered(g, cx, cardY + 1, "LABIRINTO");
-
+        putCentered(g, cx, cardY + 2, "LABIRINTO");
         g.setForegroundColor(SUB);
-        putCentered(g, cx, cardY + 3, "◆  MENU  ◆");
+        putCentered(g, cx, cardY + 4, "◆  MAIN MENU  ◆");
 
-        // botões
-        drawButton(g, cx, cardY + 5, "START", selectedIndex == 0);
-        drawButton(g, cx, cardY + 6, "QUIT",  selectedIndex == 1);
+        // botões mais em baixo (espaçados)
+        drawButton(g, cx, cardY + 7, "START", selectedIndex == 0);
+        drawButton(g, cx, cardY + 9, "QUIT",  selectedIndex == 1);
 
-        // hint
+        // hint em baixo do card
         g.setForegroundColor(HINT);
-        putCentered(g, SCREEN_W / 2, SCREEN_H - 2, "▲ ▼  ENTER   |   Q quit");
+        int hintY = Math.min(rows - 2, cardY + cardH + 1);
+        hintY = Math.max(0, hintY);
+        putCentered(g, cols / 2, hintY, "▲ ▼  ENTER   |   Q quit");
+    }
+
+    private int clamp(int v, int lo, int hi) {
+        return Math.max(lo, Math.min(v, hi));
     }
 
     private void drawCard(TextGraphics g, int x, int y, int w, int h, TextColor borderColor) {
-        // interior preto (fundo não muda)
         g.setBackgroundColor(BG);
+
+        // interior
         for (int row = 1; row < h - 1; row++) {
             for (int col = 1; col < w - 1; col++) {
                 g.putString(x + col, y + row, " ");
             }
         }
 
-        // borda colorida
+        // borda
         g.setForegroundColor(borderColor);
         g.setBackgroundColor(BG);
 
@@ -86,13 +90,12 @@ public class MenuView {
 
         putCentered(g, centerX, y, text);
 
-        // reset
         g.setBackgroundColor(BG);
         g.setForegroundColor(TITLE);
     }
 
     private void putCentered(TextGraphics g, int centerX, int y, String text) {
-        int x = centerX - text.length() / 2;
+        int x = Math.max(0, centerX - text.length() / 2);
         g.putString(new TerminalPosition(x, y), text);
     }
 }

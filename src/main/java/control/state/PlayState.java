@@ -37,7 +37,8 @@ public class PlayState implements GameState {
     public void handleInput(KeyStroke key) throws IOException {
         // se já morreu, termina
         if (model.isGameOver()) {
-            next = new EndState(view, false);
+            next = new EndState(view, false, model.getLevelNumber());
+
             return;
         }
 

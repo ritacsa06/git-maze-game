@@ -1,13 +1,10 @@
 package control;
 
 import com.googlecode.lanterna.input.KeyStroke;
-import control.state.EndState;
-import control.state.GameState;
-import control.state.MenuState;
-import control.state.PlayState;
-import control.state.QuitState;
+import control.state.*;
 import model.Model;
 import model.conditions.RiddleCondition;
+import model.levels.LevelStrategy;
 import view.GameView;
 
 import java.io.IOException;
@@ -60,10 +57,10 @@ public class Controller {
             if (state instanceof PlayState playState && riddleController != null && riddleController.isActive()) {
                 if (key != null) riddleController.handleInput(key);
 
-                // depois de submeter: se já pode sair, ganha
+                // depois de submeter: se já pode sair, trata vitória
                 Model model = playState.getModel();
                 if (!riddleController.isActive() && canWinNow(model)) {
-                    state = new EndState(view, true);
+                    handleWin(model);
                 }
             } else {
                 // input normal do state
@@ -82,8 +79,8 @@ public class Controller {
                     if (rc != null && !rc.canExit(model)) {
                         if (!riddleController.isActive()) riddleController.startRiddle();
                     } else {
-                        // sem riddle, ou já resolvida -> ganhar
-                        state = new EndState(view, true);
+                        // sem riddle, ou já resolvida -> vitória
+                        handleWin(model);
                     }
                 }
             }
@@ -107,5 +104,54 @@ public class Controller {
             return model.getRiddleCondition().canExit(model);
         }
         return true;
+    }
+
+    // =========================
+    // WIN -> next level (se existir) ou EndState
+    // =========================
+    private void handleWin(Model model) {
+        if (hasNextLevel(model.getLevelNumber())) {
+            // mostra ecrã de transição e carrega próximo nível no mesmo model
+            state = new LevelTransitionState(view, model, () -> {
+                loadNextLevel(model);
+                // o LevelTransitionState volta para PlayState(model, view) no fim
+                // (se quiseres, podes limpar controller da riddle aqui)
+                riddleController = null;
+            }, 1200);
+        } else {
+            // último nível
+            state = new EndState(view, true, model.getLevelNumber());
+        }
+    }
+
+    private boolean hasNextLevel(int currentLevelNumber) {
+        int next = currentLevelNumber + 1;
+        String className = "model.levels.Level" + next;
+        try {
+            Class.forName(className);
+            return true;
+        } catch (ClassNotFoundException e) {
+            return false;
+        }
+    }
+
+    private void loadNextLevel(Model model) {
+        int next = model.getLevelNumber() + 1;
+        String className = "model.levels.Level" + next;
+
+        try {
+            Class<?> clazz = Class.forName(className);
+            Object obj = clazz.getDeclaredConstructor().newInstance();
+            LevelStrategy nextLevel = (LevelStrategy) obj;
+
+            model.loadLevel(nextLevel);
+
+            // reset do timer dos inimigos para não “disparar” logo ao entrar
+            lastEnemyMoveTime = System.currentTimeMillis();
+
+        } catch (Exception e) {
+            // se falhar por qualquer razão, acaba o jogo como vitória
+            state = new EndState(view, true, model.getLevelNumber());
+        }
     }
 }

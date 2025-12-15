@@ -18,6 +18,10 @@ public class Model {
     private ExitCondition exitConditions;
     private RiddleCondition riddleCondition;
 
+    // ✅ contador de moedas por nível (para HUD)
+    private int coinsCollected = 0;
+    private int coinsTotal = 0;
+
     public Model() {
         loadLevel(new Level1());
     }
@@ -33,14 +37,12 @@ public class Model {
 
         this.exitConditions = level.getExitConditions();
 
-        // ✅ GARANTE que existe riddleCondition (sem depender de ExitCondition ser "direta")
+        // garante riddleCondition
         this.riddleCondition = new RiddleCondition(level.getRiddle());
-    }
 
-
-    // (simples; se tiveres condições compostas, depois melhoramos)
-    private RiddleCondition findRiddleCondition(ExitCondition condition) {
-        return (condition instanceof RiddleCondition rc) ? rc : null;
+        // ✅ reset contador por nível
+        this.coinsCollected = 0;
+        this.coinsTotal = arena.getCoins().size();
     }
 
     // --- getters ---
@@ -52,6 +54,11 @@ public class Model {
     public Riddle getCurrentRiddle() { return currentLevel.getRiddle(); }
     public RiddleCondition getRiddleCondition() { return riddleCondition; }
 
+    // ✅ HUD getters
+    public int getCoinsCollected() { return coinsCollected; }
+    public int getCoinsTotal() { return coinsTotal; }
+    public int getLevelNumber() { return currentLevel.getLevelNumber(); }
+
     // --- movement ---
     public void moveHeroUp()    { tryMove(arena.getHero().moveUp()); }
     public void moveHeroDown()  { tryMove(arena.getHero().moveDown()); }
@@ -59,6 +66,8 @@ public class Model {
     public void moveHeroRight() { tryMove(arena.getHero().moveRight()); }
 
     private void tryMove(Position next) {
+        if (isGameOver()) return; // não mexe se já morreu
+
         if (canMove(next)) {
             arena.getHero().setPosition(next);
             checkCoins();
@@ -80,6 +89,7 @@ public class Model {
         coins.removeIf(c -> {
             if (c.getPosition().equals(hero.getPosition())) {
                 hero.catching_coins();
+                coinsCollected++; // ✅ incrementa
                 return true;
             }
             return false;
@@ -87,7 +97,10 @@ public class Model {
     }
 
     private void checkEnemyCollision() {
-        Position hp = arena.getHero().getPosition();
+        Hero hero = arena.getHero();
+        if (hero == null) return;
+
+        Position hp = hero.getPosition();
         if (hp == null) return;
 
         for (Enemy e : arena.getEnemies()) {
@@ -123,8 +136,8 @@ public class Model {
         }
         return false;
     }
+
     public boolean hasWon() {
-        // vitória = estar na saída + ter apanhado todas as moedas + (se houver) riddle resolvida
         if (!isAtExit()) return false;
         if (!allCoinsCollected()) return false;
 
@@ -134,9 +147,10 @@ public class Model {
         return true;
     }
 
-
     // inimigos
     public void updateEnemies() {
+        if (isGameOver()) return;
+
         for (Enemy enemy : arena.getEnemies()) {
             if (enemy.getMovementStrategy() != null) {
                 Position nextPos = enemy.getMovementStrategy().getNextPosition(enemy, arena);

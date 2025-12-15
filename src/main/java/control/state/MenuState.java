@@ -26,7 +26,8 @@ public class MenuState implements GameState {
     @Override
     public void draw(GameView view) throws IOException {
         view.clear();
-        menuView.draw(view.getGraphics(), menuController.getSelectedIndex());
+        var size = view.getTerminalSize();
+        menuView.draw(view.getGraphics(), menuController.getSelectedIndex(), size.getColumns(), size.getRows());
         view.refresh();
     }
 
