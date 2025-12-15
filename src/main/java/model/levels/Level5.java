@@ -15,7 +15,7 @@ public class Level5 implements LevelStrategy {
 
     @Override
     public Riddle getRiddle() {
-        return new Riddle("Que comando junta alterações de outra branch na branch atual?", "git merge");
+        return new Riddle("Que comando junta alterações de     outra branch na branch atual?", "git merge");
     }
 
     @Override

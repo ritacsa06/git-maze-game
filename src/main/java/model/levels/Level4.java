@@ -15,7 +15,7 @@ public class Level4 implements LevelStrategy {
 
     @Override
     public Riddle getRiddle() {
-        return new Riddle("Que comando envia commits locais para o repositório remoto?", "git push");
+        return new Riddle("Que comando envia commits locais    para o repositório remoto?", "git push");
     }
 
     @Override
