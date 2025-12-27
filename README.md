@@ -285,12 +285,14 @@ As classes podem ser encontradas nestes ficheiros:
 
 **Consequências**
 
-Open/Closed Principle: Podemos adicionar novos níveis ou novos tipos de movimento de inimigos,apenas criando novas classes sem a necessidae de alterar o código existente.
+O uso do design pattern Strategy permitiu o seguinte:
+
+Open/Closed Principle satisfeito: Podemos adicionar novos níveis ou novos tipos de movimento de inimigos,apenas criando novas classes sem a necessidae de alterar o código existente.
 
 Flexibilidade: O "motor" do jogo tornou-se genérico; ele apenas executa a "estratégia" que lhe for dada.
 
 
-## COMMAND PATTERN 
+## COMMAND 
 
 **Problema em Contexto**
 
@@ -307,6 +309,8 @@ As classes podem ser encontradas nestes ficheiros:
 **FALTA POR AS CLASSES**
 
 **Consequências**
+
+O uso do design pattern Command permitiu o seguinte:
 
 Código Limpo: O processamento do teclado resume-se a ir ao mapa e executar o comando. Não há if/else espalhados.
 
@@ -330,6 +334,8 @@ As classes podem ser encontradas nestes ficheiros:
 
 
 **Consequências**
+
+O uso do design pattern chain of responsibility permitiu o seguinte:
 
 Configuração por nível: Podemos facilmente dizer que o Nível 2 não precisa de charada, bastando não a incluir na "corrente" de condições daquele nível.
 
