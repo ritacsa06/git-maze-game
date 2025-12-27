@@ -1,6 +1,7 @@
 plugins {
     id 'java'
     id 'application'
+    id 'info.solidsoft.pitest' version '1.15.0'
 }
 
 group = 'org.example'
@@ -24,3 +25,10 @@ test {
     useJUnitPlatform()
 }
 
+pitest {
+    junit5PluginVersion = '1.2.1'
+    outputFormats = ['HTML']
+    timestampedReports = false
+    targetClasses = ['model.*', 'control.*', 'view.*']
+    targetTests = ['*Test']
+}

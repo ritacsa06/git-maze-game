@@ -5,7 +5,7 @@ import java.util.*;
 
 public class Arena{
 
-    //Guarda informações sobre elementos da arena
+
 
     private char[][] map;
     private Hero hero;

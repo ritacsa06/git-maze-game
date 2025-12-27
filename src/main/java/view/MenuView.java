@@ -16,13 +16,13 @@ public class MenuView {
     private static final TextColor BTN_HI_TXT = TextColor.Factory.fromString("#000000");
     private static final TextColor HINT    = TextColor.Factory.fromString("#AAAAAA");
 
-    // ✅ agora o card escala com o terminal
+
     public void draw(TextGraphics g, int selectedIndex, int cols, int rows) {
         g.setBackgroundColor(BG);
         g.setForegroundColor(TITLE);
         g.fill(' ');
 
-        // card maior: ocupa boa parte do ecrã, com limites
+        //  ocupa boa parte do ecrã com limites
         int cardW = clamp(cols - 10, 34, 64);
         int cardH = clamp(rows - 8,  11, 18);
 
@@ -33,17 +33,17 @@ public class MenuView {
 
         int cx = cardX + cardW / 2;
 
-        // título grande (duas linhas, fica mais “maior”)
+
         g.setForegroundColor(TITLE);
         putCentered(g, cx, cardY + 2, "LABIRINTO");
         g.setForegroundColor(SUB);
         putCentered(g, cx, cardY + 4, "◆  MAIN MENU  ◆");
 
-        // botões mais em baixo (espaçados)
+        // botões
         drawButton(g, cx, cardY + 7, "START", selectedIndex == 0);
         drawButton(g, cx, cardY + 9, "QUIT",  selectedIndex == 1);
 
-        // hint em baixo do card
+
         g.setForegroundColor(HINT);
         int hintY = Math.min(rows - 2, cardY + cardH + 1);
         hintY = Math.max(0, hintY);

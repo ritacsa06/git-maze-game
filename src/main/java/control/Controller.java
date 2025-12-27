@@ -31,7 +31,7 @@ public class Controller {
         while (running) {
             long now = System.currentTimeMillis();
 
-            // --- DESENHO ---
+
             if (state instanceof PlayState playState) {
                 Model model = playState.getModel();
 
@@ -41,7 +41,7 @@ public class Controller {
 
                 view.draw(model, riddleController.isActive(), riddleController.getAnswer());
 
-                // inimigos mexem por tempo (pausa se estiver a responder à riddle)
+                // inimigos mexem por tempo
                 if (!riddleController.isActive() && now - lastEnemyMoveTime >= ENEMY_MOVE_INTERVAL_MS) {
                     model.updateEnemies();
                     lastEnemyMoveTime = now;
@@ -50,14 +50,14 @@ public class Controller {
                 state.draw(view);
             }
 
-            // --- INPUT (não-bloqueante) ---
+
             KeyStroke key = view.pollInput();
 
-            // Se riddle ativa, ela consome input
+
             if (state instanceof PlayState playState && riddleController != null && riddleController.isActive()) {
                 if (key != null) riddleController.handleInput(key);
 
-                // depois de submeter: se já pode sair, trata vitória
+                // depois de submeter, se já pode sair, trata vitória
                 Model model = playState.getModel();
                 if (!riddleController.isActive() && canWinNow(model)) {
                     handleWin(model);
@@ -68,18 +68,18 @@ public class Controller {
                 state = state.nextState();
             }
 
-            // --- TRIGGER DA RIDDLE AO CHEGAR À SAÍDA ---
+
             if (state instanceof PlayState playState && riddleController != null) {
                 Model model = playState.getModel();
 
                 if (model.isAtExit() && model.allCoinsCollected()) {
                     RiddleCondition rc = model.getRiddleCondition();
 
-                    // Se existe riddle e ainda não está resolvida -> abrir riddle
+                    // Se existe riddle e ainda não está resolvida abrir riddle
                     if (rc != null && !rc.canExit(model)) {
                         if (!riddleController.isActive()) riddleController.startRiddle();
                     } else {
-                        // sem riddle, ou já resolvida -> vitória
+                        // sem riddle, ou já resolvida, vitória
                         handleWin(model);
                     }
                 }
@@ -106,16 +106,14 @@ public class Controller {
         return true;
     }
 
-    // =========================
-    // WIN -> next level (se existir) ou EndState
-    // =========================
+
     private void handleWin(Model model) {
         if (hasNextLevel(model.getLevelNumber())) {
             // mostra ecrã de transição e carrega próximo nível no mesmo model
             state = new LevelTransitionState(view, model, () -> {
                 loadNextLevel(model);
-                // o LevelTransitionState volta para PlayState(model, view) no fim
-                // (se quiseres, podes limpar controller da riddle aqui)
+
+
                 riddleController = null;
             }, 1200);
         } else {
@@ -146,7 +144,7 @@ public class Controller {
 
             model.loadLevel(nextLevel);
 
-            // reset do timer dos inimigos para não “disparar” logo ao entrar
+
             lastEnemyMoveTime = System.currentTimeMillis();
 
         } catch (Exception e) {

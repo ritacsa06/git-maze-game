@@ -21,6 +21,7 @@ public class GameView {
 
     private static final int HUD_HEIGHT = 1;
 
+
     public GameView(int width, int height) throws IOException {
         Terminal terminal = new DefaultTerminalFactory()
                 .setInitialTerminalSize(new TerminalSize(width, height))
@@ -34,21 +35,33 @@ public class GameView {
         this.graphics = screen.newTextGraphics();
     }
 
+
+    public GameView(Screen screen) throws IOException {
+        this.screen = screen;
+        screen.setCursorPosition(null);
+        screen.startScreen();
+        screen.doResizeIfNecessary();
+
+        this.graphics = screen.newTextGraphics();
+    }
+
     public TextGraphics getGraphics() { return graphics; }
+
     public TerminalSize getTerminalSize() {
-        screen.doResizeIfNecessary();   // ✅ sem try/catch
+        screen.doResizeIfNecessary();
         return screen.getTerminalSize();
     }
 
     public void clear() throws IOException {
-        screen.doResizeIfNecessary();   // ✅ garante resize antes de limpar
+        screen.doResizeIfNecessary();
         screen.clear();
     }
 
     public void refresh() throws IOException {
-        screen.doResizeIfNecessary();   // ✅ garante resize antes de desenhar
+        screen.doResizeIfNecessary();
         screen.refresh();
     }
+
     public KeyStroke pollInput() throws IOException { return screen.pollInput(); }
     public KeyStroke readInput() throws IOException { return screen.readInput(); }
 
@@ -86,7 +99,7 @@ public class GameView {
             anchorY = model.getExit().getY();
         }
 
-        // decide: cabe tudo? então centra; se não, usa câmara
+        // câmara
         boolean fitsX = mapWidth <= viewWidth;
         boolean fitsY = mapHeight <= viewHeight;
 
@@ -100,11 +113,10 @@ public class GameView {
             camY = Math.max(0, Math.min(camY, mapHeight - viewHeight));
         }
 
-        // offsets para centrar quando couber
         int screenOffsetX = fitsX ? (viewWidth - mapWidth) / 2 : 0;
         int screenOffsetY = fitsY ? (HUD_HEIGHT + (viewHeight - mapHeight) / 2) : HUD_HEIGHT;
 
-        // paredes (e limpar)
+        // desenhar paredes / background
         graphics.setForegroundColor(TextColor.Factory.fromString("#66FF66"));
         for (int sy = 0; sy < viewHeight; sy++) {
             for (int sx = 0; sx < viewWidth; sx++) {
@@ -114,7 +126,6 @@ public class GameView {
                 int dx = sx;
                 int dy = sy + HUD_HEIGHT;
 
-                // se está a centrar, só desenha dentro da área do mapa
                 if (fitsX || fitsY) {
                     dx = screenOffsetX + sx;
                     dy = screenOffsetY + sy;
