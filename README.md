@@ -354,7 +354,7 @@ Com a implementação final, todos os coding smells críticos que tinham sido id
 
 ## TESTES
 
-**FALTA COLOCAR NOVAS IMAGENS**
+![Test Coverage](https://github.com/user-attachments/assets/952c1036-90a0-4427-a283-ddc382390517)
 
 
 
