@@ -34,7 +34,7 @@ Mostrar pontuação e nível: no ecrã, no canto superior esquerdo, existe um co
 Menu inicial e outputs visuais face ao desempenho do jogador: o menu inicial tem as opções de inciar o jogo ou sair do jogo; existem ainda duas mensagens escritas no ecrã, uma para quando o jogador perde e outra para quando o jogador ganha que contemplam os botões de recomeçar o nível, voltar ao menu inicial ou sair do jogo.
 
 
-
+**FALTA POR O VÍDEO**
 ![funcionalidades implementadas]()
 
 (vídeo ilustrativo das funcionalidades implementadas no jogo)
@@ -50,7 +50,7 @@ Todas as funcionalidades planeadas foram implementadas.
 
 ### MVC
 
-**Contexto do problema**
+**Problema em Contexto**
 
 Na pesquisa realizada sobre design patterns, deparamo-nos com um exemplo bastante utilizado, tanto no projeto “Hero” desenvolvido em aula, como em trabalhos de alunos de anos anteriores. Estamos a falar do design pattern MVC, que faz com que a lógica do jogo, o output visual e o controlo dos inputs, fiquem organizados em vez de todos no mesmo sítio. Se estes se encontrassem todos na mesma estrutura,  violariam o Princípio da Responsabilidade Única. Este princípio defende que cada classe deve ser responsável por uma única função, resultando num código mais fácil de manter, testar e reutilizar.
 
@@ -118,10 +118,6 @@ Arranque
 )
 
 
-
-(Nota: o UML contém os dois Design Patterns implementados e está contido no final desta seccção)
-
-
 **Consequências**
 
 O uso do design pattern MVC permitiu  o seguinte:
@@ -141,7 +137,7 @@ Contudo, neste projeto, este aspeto menos positivo compensa face a todos os outr
 
 ### Factory Method
 
-**Contexto do problema**
+**Problema em Contexto**
 
 No design antigo da classe Model, esta era responsável por gerir o estado do jogo e o movimento do herói, mas também por toda a lógica de carregamento do mapa e inicialização das entidades (Herói, Saída, Inimigos, Moedas).
 Na estrutura do Model antigo o problema residia nos métodos loadMap() e initializeEntities().
@@ -225,9 +221,6 @@ As classes podem ser encontradas nestes ficheiros:
 -[ArenaLoader](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/f77fd3a953e640b008836fa069fe5dd2f1956d4e/src/main/java/model/arena/ArenaLoader.java)
 
 
-(Nota: o UML contém os dois Design Patterns implementados e está contido no final desta seccção)
-
-
 **Consequências**
 
 O uso do design pattern Factory Method permitiu o seguinte:
@@ -244,39 +237,118 @@ Mais Classes: foi preciso adicionar duas novas classes (Arena Loader e Arena Fac
 
 Contudo, este aspeto compensa os outros.
 
-### UML (MVC e Factory Method)
 
-![UML](https://github.com/user-attachments/assets/b64dfd4f-786d-4674-8814-f079d47bc681)
+### STATE
+
+**Problema em Contexto**
+
+Antes, o controller geria todo o fluxo do jogo através de if/else. À medida que o projeto cresceu, para incluir ecrãs de transição de nível, charadas e ecrãs de fim de jogo, o código tornou-se difícil de manter e violava o Single Responsibility Principle.
+
+**O Design pattern**
+
+Decidimos aplicar o State Pattern. A ideia é tratar cada ecrã do jogo (Menu, Play, Riddle, End) como um estado separado que trata da sua parte de forma independente.
+
+**Implementação**
+
+As classes podem ser encontradas nestes ficheiros:
+
+**FALTA POR AS CLASSES**
+
+
+**Consequências**
+
+O uso do design pattern State permitiu o seguinte:
+
+Isolamento de Lógica: O Controller apenas encarrega tarefas ao estado atual, tornando o loop principal limpo.
+
+Transições Suaves: É extremamente fácil mudar o fluxo do jogo, basta apenas trocar o objeto de estado.
+
+Organização: Cada ecrã do jogo tem a sua própria classe e lógica isolada.
+
+
+## STRATEGY
+
+**Problema em Contexto**
+
+Existiam dois problemas de rigidez. Primeiro, queríamos que os inimigos pudessem ter movimentos diferentes no futuro. Segundo, cada um dos 5 níveis tem mapas e charadas diferentes. Se escrevêssemos as regras de cada nível dentro do código principal, o jogo ia ficar pesado e difícil de expandir.
+
+**O Design pattern**
+
+Usámos o Strategy Pattern para separar o "como fazer" (a estratégia) da entidade que a usa.
+
+**Implementação**
+
+As classes podem ser encontradas nestes ficheiros:
+
+**FALTA POR AS CLASSES**
+
+
+**Consequências**
+
+Open/Closed Principle: Podemos adicionar novos níveis ou novos tipos de movimento de inimigos,apenas criando novas classes sem a necessidae de alterar o código existente.
+
+Flexibilidade: O "motor" do jogo tornou-se genérico; ele apenas executa a "estratégia" que lhe for dada.
+
+
+## COMMAND PATTERN 
+
+**Problema em Contexto**
+
+Para mover o herói, tínhamos um switch que verificava cada tecla. Se quiséssemos mudar as teclas ou usar os mesmos comandos em sítios diferentes, tínhamos de repetir código. Além disso, misturar o código do teclado (Lanterna) com a lógica de movimento do herói tornava as classes muito "pesadas".
+
+**O Design pattern**
+
+Aplicámos o Command Pattern para transformar cada ação (ex: "andar para cima") num objeto ou função que pode ser guardada e chamada.
+
+**Implementação**
+
+As classes podem ser encontradas nestes ficheiros:
+
+**FALTA POR AS CLASSES**
+
+**Consequências**
+
+Código Limpo: O processamento do teclado resume-se a ir ao mapa e executar o comando. Não há if/else espalhados.
+
+Configuração Rápida: É muito simples mudar as teclas do jogo, sem ter de mexer na lógica de movimento do herói.
+
+## CHAIN OF RESPONSIBILITY
+
+**Problema em Contexto**
+
+Para o jogador ganhar o nível, ele tem de cumprir vários requisitos: apanhar todas as moedas, resolver a charada e chegar à saída. Verificar isto tudo de uma vez com ifs tornava o código difícil de ler e pouco flexível para níveis que pudessem ter regras diferentes (uns com charada, outros sem).
+
+**O Design pattern**
+
+Usámos o Chain of Responsibility. Criámos uma "corrente" de condições onde cada uma verifica a sua parte e, se estiver cumprida, passa para a próxima.
+
+**Implementação**
+
+As classes podem ser encontradas nestes ficheiros:
+
+**FALTA POR AS CLASSES**
+
+
+**Consequências**
+
+Configuração por nível: Podemos facilmente dizer que o Nível 2 não precisa de charada, bastando não a incluir na "corrente" de condições daquele nível.
+
+Definições Claras: Cada condição define exatamente porque é que o jogador ainda não pode sair.
+
+
+### UML 
+
+![UML](https://github.com/user-attachments/assets/786a9ad7-a334-4dfd-a328-6ecdeee31a77)
 
 
 ## CODING SMELLS
 
-**1.** Nomenclatura Inconsistente: 
-
-A classe principal Model, está dentro de uma pasta model (package model). Isto torna o nome da classe redundante e âmbiguo, porque viola o princípio de clareza: estamos a dizer a mesma coisa duas vezes. No futuro, para resolver isto, a classe Model deve ser renomeada.
-
-
-**2.** Responsabilidade Excessiva:
-
-Mesmo depois de usarmos o Factory Method para simplificar, a classe Model ainda está a fazer demasiadas coisas. Ela não só gere o estado do jogo, como também é responsável por toda a lógica de colisão, verificação de limites e recolha de moedas (canMove, checkCoins, checkEnemyCollision). Se tivermos de adicionar novas features, vamos ter sempre de mexer nesta classe. Para resolver isto, vamos criar classes especializadas dentro da pasta model, por exemplo, uma CollisionDetector que só trata das colisões, e o Model apenas a usa.
-
-
-**3.** Acoplamento Forte:
-
-A classe Controller está demasiada acoplada aos detalhes de implementação do Model, ou seja, o Controller tem conhecimento da lógica do jogo que apenas deveria ser conhecido pelo Model.Para além disso, o Controller tem lógica de apresentação que deveria estar contemplada no view. Para resolver este problema, o Controller deve ser simplificado para apenas receber o input e incumbir a apresentação totalmente à classe View, garantindo que o Model é o único a conhecer e a gerir as regras do jogo.
-
-
-**4.** Game Loop Mal Implementado:
-
-O game loop no método start() do Controller está a misturar várias responsabilidades num único método muito extenso. Este método tornará dificil o restante desenvolvimento do jogo, como quando quisermos adicionar estados ao mesmo (ex:menu,pausa, game over screen). A solução será implementar um game loop estruturado com fases claras ou até mesmo usar o design pattern State para gerir diferentes estados do jogo.
+Com a implementação final, todos os code smells críticos que tinham sido identificado no relatório intermédio foram resolvidos e não foram criados novos problemas estruturais.
 
 
 ## TESTES
 
-<img width="1604" height="419" alt="testes" src="https://github.com/user-attachments/assets/cba8b80f-1b35-48dc-aa16-be5c7ef9e41d" />
-
-
-<img width="889" height="525" alt="testes2" src="https://github.com/user-attachments/assets/6443f77f-6e16-4019-ab60-37956c63dc86" />
+**FALTA COLOCAR NOVAS IMAGENS**
 
 
 
