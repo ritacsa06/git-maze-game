@@ -1,6 +1,7 @@
 plugins {
     id 'java'
     id 'application'
+    id 'info.solidsoft.pitest' version '1.15.0'
 }
 
 group = 'org.example'
@@ -22,5 +23,21 @@ dependencies {
 
 test {
     useJUnitPlatform()
+}
+
+pitest {
+    // Essencial: plugin JUnit 5
+    junit5PluginVersion = '1.2.1'
+
+    // Classes a testar - ajusta conforme tua estrutura
+    targetClasses = ['control.*']  // Testa tudo no package control
+
+    // Testes - deixa vazio para usar todos
+    targetTests = ['control.*']
+
+    // Outras configurações
+    threads = 4
+    outputFormats = ['HTML']
+    timestampedReports = false
 }
 
