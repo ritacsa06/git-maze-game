@@ -35,7 +35,7 @@ public class PlayState implements GameState {
 
     @Override
     public void handleInput(KeyStroke key) throws IOException {
-        // se já morreu, termina
+
         if (model.isGameOver()) {
             next = new EndState(view, false, model.getLevelNumber());
 
@@ -54,7 +54,7 @@ public class PlayState implements GameState {
         Command c = commands.get(key.getKeyType());
         if (c != null) c.execute();
 
-        // ⚠️ NÃO FAZES win aqui, porque a riddle é tratada no Controller
+
     }
 
 

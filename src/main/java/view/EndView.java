@@ -11,22 +11,22 @@ public class EndView {
 
     private static final TextColor BG = TextColor.Factory.fromString("#000000");
 
-    // ===== VICTORY (AZUIS) =====
+    //  VICTORY
     private static final TextColor V_BORDER = TextColor.Factory.fromString("#3A7BFF");
     private static final TextColor V_TEXT   = TextColor.Factory.fromString("#9BB7FF");
     private static final TextColor V_HINT   = TextColor.Factory.fromString("#6A8DFF");
     private static final TextColor V_BTN    = TextColor.Factory.fromString("#FFFFFF");
 
-    // victory highlight
+    // victory
     private static final TextColor VICTORY_TITLE = TextColor.Factory.fromString("#FFD700"); // amarelo
 
-    // ===== GAME OVER (VERMELHOS) =====
+    //  GAME OVER
     private static final TextColor G_BORDER = TextColor.Factory.fromString("#CC3333");
     private static final TextColor G_TEXT   = TextColor.Factory.fromString("#FF9999");
     private static final TextColor G_HINT   = TextColor.Factory.fromString("#FF6666");
     private static final TextColor G_BTN    = TextColor.Factory.fromString("#FFFFFF");
 
-    // botões selecionados
+    // botões
     private static final TextColor BTN_HI_BG  = TextColor.Factory.fromString("#FFFFFF");
     private static final TextColor BTN_HI_TXT = TextColor.Factory.fromString("#000000");
 
@@ -47,7 +47,7 @@ public class EndView {
 
         int cx = cardX + CARD_W / 2;
 
-        // ===== TÍTULO =====
+        // TÍTULO
         if (won) {
             g.setForegroundColor(VICTORY_TITLE);
             putCentered(g, cx, cardY + 1, "VICTORY!");
@@ -71,7 +71,7 @@ public class EndView {
         putCentered(g, cols / 2, hintY, "▲ ▼  ENTER   |   R restart  M menu  Q quit");
     }
 
-    // ================= helpers =================
+    // helpers
 
     private void drawCard(TextGraphics g, int x, int y, int w, int h, TextColor borderColor) {
         g.setBackgroundColor(BG);

@@ -18,7 +18,7 @@ public class Model {
     private ExitCondition exitConditions;
     private RiddleCondition riddleCondition;
 
-    // ✅ contador de moedas por nível (para HUD)
+
     private int coinsCollected = 0;
     private int coinsTotal = 0;
 
@@ -40,12 +40,12 @@ public class Model {
         // garante riddleCondition
         this.riddleCondition = new RiddleCondition(level.getRiddle());
 
-        // ✅ reset contador por nível
+
         this.coinsCollected = 0;
         this.coinsTotal = arena.getCoins().size();
     }
 
-    // --- getters ---
+    //getters
     public Hero getHero() { return arena.getHero(); }
     public Position getExit() { return arena.getExit(); }
     public char[][] getMap() { return arena.getMap(); }
@@ -54,12 +54,11 @@ public class Model {
     public Riddle getCurrentRiddle() { return currentLevel.getRiddle(); }
     public RiddleCondition getRiddleCondition() { return riddleCondition; }
 
-    // ✅ HUD getters
     public int getCoinsCollected() { return coinsCollected; }
     public int getCoinsTotal() { return coinsTotal; }
     public int getLevelNumber() { return currentLevel.getLevelNumber(); }
 
-    // --- movement ---
+
     public void moveHeroUp()    { tryMove(arena.getHero().moveUp()); }
     public void moveHeroDown()  { tryMove(arena.getHero().moveDown()); }
     public void moveHeroLeft()  { tryMove(arena.getHero().moveLeft()); }
@@ -89,7 +88,7 @@ public class Model {
         coins.removeIf(c -> {
             if (c.getPosition().equals(hero.getPosition())) {
                 hero.catching_coins();
-                coinsCollected++; // ✅ incrementa
+                coinsCollected++;
                 return true;
             }
             return false;

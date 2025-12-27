@@ -14,7 +14,7 @@ public class EndState implements GameState {
     private final GameView view;
     private final EndView endView;
     private final boolean won;
-    private final int levelNumber; // ✅ para restart no mesmo nível
+    private final int levelNumber;
 
     private GameState next = this;
 
