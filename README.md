@@ -349,7 +349,7 @@ Definições Claras: Cada condição define exatamente porque é que o jogador a
 
 ## CODING SMELLS
 
-Com a implementação final, todos os code smells críticos que tinham sido identificado no relatório intermédio foram resolvidos e não foram criados novos problemas estruturais.
+Com a implementação final, todos os coding smells críticos que tinham sido identificados no relatório intermédio foram resolvidos e não foram criados novos problemas estruturais.
 
 
 ## TESTES
