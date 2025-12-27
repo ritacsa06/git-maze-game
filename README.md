@@ -7,9 +7,9 @@ Este projeto foi desenvolvido por Ariana Costa (up202404631@up.pt), Madalena Rod
 
 ## FUNCIONALIDADES IMPLEMENTADAS:
 
-Entidades principais criadas: herói, inimigos, moedas.
+Entidades principais criadas: herói, inimigos, moedas; estas derivam de uma classe base Entity através de herança.
 
-Ler o ficheiro do nível: o jogo carrega o labirinto a partir de level1.txt, criando paredes(#), moedas(C), o herói(@), inimigos(E) e a saída(X).
+Ler o ficheiro do nível: o jogo carrega o labirinto através da ArenaLoader e ArenaFactory; o jogo interpreta ficheiros de texto e instancia dinamicamente os elementos (paredes(#), moedas(C), o herói(@), inimigos(E) e a saída(X)).
 
 Movimento do herói:  com as setas do teclado, o jogador pode mover-se para cima, para baixo, para a esquerda e para direita.
 
@@ -23,40 +23,28 @@ Input do jogador: o herói move-se de acordo com a seta que o jogador pressiona.
 
 Output visual: o jogo mostra as paredes, moedas, o herói e os inimigos, através da GameView.
 
-Mensagens de vitória/derrota : o jogo exibe no terminal "GAME OVER!" ao perder e "YOU WIN!" ao completar o nível.
+Movimento dos inimigos: os inimigos possuem lógica própria de movimento, que é processada de forma independente do input do jogador através de um temporizador no controller.
+
+Condição de saída: o jogador só consegue sair do labirinto e passar para o próximo nível após apanhar todas as moedas e responder à charada final com a resposta correta. As charadas são focadas nos comandos Git, de forma a incluir uma vertente mais pedagógica no jogo.
+
+Adicionar múltiplos níveis: foram adicionados novos níveis; o jogo apresenta agora 5 níveis que são carregados sequencialmente e apresentam uma dificuldade que aumenta progressivamente
+
+Mostrar pontuação e nível: no ecrã, no canto superior esquerdo, existe um contador de moedas, acompanhado de uma linha que informa o número do nível onde nos encontramos.
+
+Menu inicial e outputs visuais face ao desempenho do jogador: o menu inicial tem as opções de inciar o jogo ou sair do jogo; existem ainda duas mensagens escritas no ecrã, uma para quando o jogador perde e outra para quando o jogador ganha que contemplam os botões de recomeçar o nível, voltar ao menu inicial ou sair do jogo.
 
 
 
-![funcionalidades implementadas](https://github.com/user-attachments/assets/938ca23b-947a-4401-b6e6-28b6ab27d134)
+![funcionalidades implementadas]()
 
-(vídeo ilustrativo de algumas funcionalidades implementadas no jogo)
+(vídeo ilustrativo das funcionalidades implementadas no jogo)
 
 
 
 
 ## FUNCIONALIDADES PLANEADAS:
 
-Movimento dos inimigos: os inimigos vão apresentar um movimento perpétuo de cima/baixo ou de esquerda/direita.
-
-
-![Enimigos a mover-se](https://i.picasion.com/pic92/cd7e8931a0761db2b81c972ecf588ef8.gif)
-
-
-
-Condição de saída: o jogador só consegue sair do labirinto após apanhar todas as moedas e responder à charada final.
-
-Adicionar múltiplos níveis: serão adicionados novos níveis (como level2.txt e level3.txt) que serão carregados sequencialmente.
-
-Mostrar pontuação: no ecrã haverá um contador em percentagem das moedas recolhidas pelo jogador.
-
-![coins_counter](https://github.com/user-attachments/assets/4337b9dc-42d2-4bea-9678-b54ee2cdc265)
-
-
-Menu inicial e outputs face ao desempenho do jogador: existirá um menu inicial com as opções de iniciar o jogo ou sair do jogo, e duas mensagens escritas no ecrã, uma para quando o jogador perde e outra para quando o jogador ganha; as duas últimas também terão botões interativos que permitem tentar de novo o nível e sair do jogo ou repeti-lo, respetivamente. 
-
-![menu](https://github.com/user-attachments/assets/95e23c20-2a18-496e-b9f5-ecef3b9b1d41)
-
-
+Todas as funcionalidades planeadas foram implementadas.
 
 ## DESIGN:
 
