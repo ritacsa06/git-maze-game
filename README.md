@@ -344,7 +344,7 @@ Definições Claras: Cada condição define exatamente porque é que o jogador a
 
 ### UML 
 
-![UML](https://github.com/user-attachments/assets/786a9ad7-a334-4dfd-a328-6ecdeee31a77)
+![UML](https://github.com/user-attachments/assets/e364a6b4-6f84-45aa-87e0-8d87fd5617a7)
 
 
 ## CODING SMELLS
