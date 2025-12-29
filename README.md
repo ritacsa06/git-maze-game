@@ -324,7 +324,7 @@ Aplicámos o Command Pattern para transformar cada ação (ex: "andar para cima"
 
 As classes podem ser encontradas nestes ficheiros:
 
-[CommandPattern](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/93ccdd0bd05fcdb0e3720dbf6ba493521c07e2b6/src/main/java/control/command/Command.java)
+-[CommandPattern](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/93ccdd0bd05fcdb0e3720dbf6ba493521c07e2b6/src/main/java/control/command/Command.java)
 
 -[PlayState](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/93ccdd0bd05fcdb0e3720dbf6ba493521c07e2b6/src/main/java/control/state/PlayState.java)
 
