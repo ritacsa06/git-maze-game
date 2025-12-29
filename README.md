@@ -75,47 +75,44 @@ As classes podem ser encontradas nestes ficheiros:
 
 MODEL(M)
 
--[Model](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/160c78c24f7c1fae00a52b47646b69618952bc46/src/main/java/model/Model.java
-)
+-[Model](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/93ccdd0bd05fcdb0e3720dbf6ba493521c07e2b6/src/main/java/model/Model.java)
 
--[Arena](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/f77fd3a953e640b008836fa069fe5dd2f1956d4e/src/main/java/model/arena/Arena.java)
+-[Arena](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/93ccdd0bd05fcdb0e3720dbf6ba493521c07e2b6/src/main/java/model/arena/Arena.java)
 
--[Hero](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/160c78c24f7c1fae00a52b47646b69618952bc46/src/main/java/model/entities/Hero.java
-)
+-[Hero](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/93ccdd0bd05fcdb0e3720dbf6ba493521c07e2b6/src/main/java/model/entities/Hero.java)
 
--[Enemy](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/160c78c24f7c1fae00a52b47646b69618952bc46/src/main/java/model/entities/Enemy.java
-)
+-[Enemy](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/93ccdd0bd05fcdb0e3720dbf6ba493521c07e2b6/src/main/java/model/entities/Enemy.java)
 
--[Coins](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/160c78c24f7c1fae00a52b47646b69618952bc46/src/main/java/model/entities/Coins.java
-)
+-[Coins](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/93ccdd0bd05fcdb0e3720dbf6ba493521c07e2b6/src/main/java/model/entities/Coins.java)
 
--[Position](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/160c78c24f7c1fae00a52b47646b69618952bc46/src/main/java/model/entities/Position.java
-)
+-[Position](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/93ccdd0bd05fcdb0e3720dbf6ba493521c07e2b6/src/main/java/model/entities/Position.java)
 
--[Entity](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/160c78c24f7c1fae00a52b47646b69618952bc46/src/main/java/model/entities/Entity.java
-)
+-[Entity](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/93ccdd0bd05fcdb0e3720dbf6ba493521c07e2b6/src/main/java/model/entities/Entity.java)
 
--[ArenaFactory](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/f77fd3a953e640b008836fa069fe5dd2f1956d4e/src/main/java/model/arena/ArenaFactory.java)
-
--[ArenaLoader](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/f77fd3a953e640b008836fa069fe5dd2f1956d4e/src/main/java/model/arena/ArenaLoader.java)
-
+-[Riddle](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/93ccdd0bd05fcdb0e3720dbf6ba493521c07e2b6/src/main/java/model/riddle/Riddle.java)
 
 VIEW(V)
 
--[GameView](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/ec781f021689b459cf956bc28a5746ca64996ca0/src/main/java/view/GameView.java
-)
+-[GameView](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/93ccdd0bd05fcdb0e3720dbf6ba493521c07e2b6/src/main/java/view/GameView.java)
+
+-[MenuView](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/93ccdd0bd05fcdb0e3720dbf6ba493521c07e2b6/src/main/java/view/MenuView.java)
+
+-[RiddleView](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/93ccdd0bd05fcdb0e3720dbf6ba493521c07e2b6/src/main/java/view/RiddleView.java)
+
+-[EndView](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/93ccdd0bd05fcdb0e3720dbf6ba493521c07e2b6/src/main/java/view/EndView.java)
 
 
 CONTROLLER(C)
 
--[Controller](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/ec781f021689b459cf956bc28a5746ca64996ca0/src/main/java/control/Controller.java
-)
+-[Controller](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/93ccdd0bd05fcdb0e3720dbf6ba493521c07e2b6/src/main/java/control/Controller.java)
 
+-[MenuController](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/93ccdd0bd05fcdb0e3720dbf6ba493521c07e2b6/src/main/java/control/MenuController.java)
+
+-[RiddleController](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/93ccdd0bd05fcdb0e3720dbf6ba493521c07e2b6/src/main/java/control/RiddleController.java)
 
 Arranque
 
--[Application](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/ec781f021689b459cf956bc28a5746ca64996ca0/src/main/java/Application.java
-)
+-[Application](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/93ccdd0bd05fcdb0e3720dbf6ba493521c07e2b6/src/main/java/Application.java)
 
 
 **Consequências**
@@ -212,13 +209,11 @@ Este design pattern utiliza uma “Fábrica” para fazer a Arena em vez de ser 
 
 As classes podem ser encontradas nestes ficheiros:
 
--[Model](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/ba7695bf66875b5bd8c1b3922c9983d01e1ce5ad/src/main/java/model/Model.java)
+-[ArenaFactory](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/93ccdd0bd05fcdb0e3720dbf6ba493521c07e2b6/src/main/java/model/arena/ArenaFactory.java)
 
--[ArenaFactory](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/f77fd3a953e640b008836fa069fe5dd2f1956d4e/src/main/java/model/arena/ArenaFactory.java)
+-[Arena](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/93ccdd0bd05fcdb0e3720dbf6ba493521c07e2b6/src/main/java/model/arena/Arena.java)
 
--[Arena](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/f77fd3a953e640b008836fa069fe5dd2f1956d4e/src/main/java/model/arena/Arena.java)
-
--[ArenaLoader](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/f77fd3a953e640b008836fa069fe5dd2f1956d4e/src/main/java/model/arena/ArenaLoader.java)
+-[ArenaLoader](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/93ccdd0bd05fcdb0e3720dbf6ba493521c07e2b6/src/main/java/model/arena/ArenaLoader.java)
 
 
 **Consequências**
@@ -238,7 +233,7 @@ Mais Classes: foi preciso adicionar duas novas classes (Arena Loader e Arena Fac
 Contudo, este aspeto compensa os outros.
 
 
-### STATE
+### STATE PATTERN
 
 **Problema em Contexto**
 
@@ -252,7 +247,17 @@ Decidimos aplicar o State Pattern. A ideia é tratar cada ecrã do jogo (Menu, P
 
 As classes podem ser encontradas nestes ficheiros:
 
-**FALTA POR AS CLASSES**
+-[GameState](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/93ccdd0bd05fcdb0e3720dbf6ba493521c07e2b6/src/main/java/control/state/GameState.java)
+
+-[MenuState](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/93ccdd0bd05fcdb0e3720dbf6ba493521c07e2b6/src/main/java/control/state/MenuState.java)
+
+-[PlayState](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/93ccdd0bd05fcdb0e3720dbf6ba493521c07e2b6/src/main/java/control/state/PlayState.java)
+
+-[LevelTransitionState](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/93ccdd0bd05fcdb0e3720dbf6ba493521c07e2b6/src/main/java/control/state/LevelTransitionState.java)
+
+-[EndState](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/93ccdd0bd05fcdb0e3720dbf6ba493521c07e2b6/src/main/java/control/state/EndState.java)
+
+-[QuitState](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/93ccdd0bd05fcdb0e3720dbf6ba493521c07e2b6/src/main/java/control/state/QuitState.java)
 
 
 **Consequências**
@@ -266,7 +271,7 @@ Transições Suaves: É extremamente fácil mudar o fluxo do jogo, basta apenas 
 Organização: Cada ecrã do jogo tem a sua própria classe e lógica isolada.
 
 
-## STRATEGY
+## STRATEGY PATTERN
 
 **Problema em Contexto**
 
@@ -280,8 +285,21 @@ Usámos o Strategy Pattern para separar o "como fazer" (a estratégia) da entida
 
 As classes podem ser encontradas nestes ficheiros:
 
-**FALTA POR AS CLASSES**
+-[LevelStrategy](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/93ccdd0bd05fcdb0e3720dbf6ba493521c07e2b6/src/main/java/model/levels/LevelStrategy.java)
 
+-[Level1](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/93ccdd0bd05fcdb0e3720dbf6ba493521c07e2b6/src/main/java/model/levels/Level1.java)
+
+-[Level2](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/93ccdd0bd05fcdb0e3720dbf6ba493521c07e2b6/src/main/java/model/levels/Level2.java)
+
+-[Level3](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/93ccdd0bd05fcdb0e3720dbf6ba493521c07e2b6/src/main/java/model/levels/Level3.java)
+
+-[Level4](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/93ccdd0bd05fcdb0e3720dbf6ba493521c07e2b6/src/main/java/model/levels/Level4.java)
+
+-[Level5](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/93ccdd0bd05fcdb0e3720dbf6ba493521c07e2b6/src/main/java/model/levels/Level5.java)
+
+-[EnemyMovement](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/93ccdd0bd05fcdb0e3720dbf6ba493521c07e2b6/src/main/java/model/strategy/EnemyMovement.java)
+
+-[RandomMovement](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/93ccdd0bd05fcdb0e3720dbf6ba493521c07e2b6/src/main/java/model/strategy/RandomMovement.java)
 
 **Consequências**
 
@@ -292,7 +310,7 @@ Open/Closed Principle satisfeito: Podemos adicionar novos níveis ou novos tipos
 Flexibilidade: O "motor" do jogo tornou-se genérico; ele apenas executa a "estratégia" que lhe for dada.
 
 
-## COMMAND 
+## COMMAND PATTERN 
 
 **Problema em Contexto**
 
@@ -306,7 +324,9 @@ Aplicámos o Command Pattern para transformar cada ação (ex: "andar para cima"
 
 As classes podem ser encontradas nestes ficheiros:
 
-**FALTA POR AS CLASSES**
+[CommandPattern](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/93ccdd0bd05fcdb0e3720dbf6ba493521c07e2b6/src/main/java/control/command/Command.java)
+
+-[PlayState](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/93ccdd0bd05fcdb0e3720dbf6ba493521c07e2b6/src/main/java/control/state/PlayState.java)
 
 **Consequências**
 
@@ -330,7 +350,13 @@ Usámos o Chain of Responsibility. Criámos uma "corrente" de condições onde c
 
 As classes podem ser encontradas nestes ficheiros:
 
-**FALTA POR AS CLASSES**
+-[ExitCondition](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/93ccdd0bd05fcdb0e3720dbf6ba493521c07e2b6/src/main/java/model/conditions/ExitCondition.java)
+
+-[AbstractExitCondition](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/93ccdd0bd05fcdb0e3720dbf6ba493521c07e2b6/src/main/java/model/conditions/AbstractExitCondition.java)
+
+-[CollectAllCoinsCondition](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/93ccdd0bd05fcdb0e3720dbf6ba493521c07e2b6/src/main/java/model/conditions/CollectAllCoinsCondition.java)
+
+-[RiddleCondition](https://github.com/FEUP-LDTS-2025/project-t17g07/blob/93ccdd0bd05fcdb0e3720dbf6ba493521c07e2b6/src/main/java/model/conditions/RiddleCondition.java)
 
 
 **Consequências**
