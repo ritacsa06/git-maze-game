@@ -34,14 +34,6 @@ Mostrar pontuação e nível: no ecrã, no canto superior esquerdo, existe um co
 Menu inicial e outputs visuais face ao desempenho do jogador: o menu inicial tem as opções de inciar o jogo ou sair do jogo; existem ainda duas mensagens escritas no ecrã, uma para quando o jogador perde e outra para quando o jogador ganha que contemplam os botões de recomeçar o nível, voltar ao menu inicial ou sair do jogo.
 
 
-**FALTA POR O VÍDEO**
-![funcionalidades implementadas]()
-
-(vídeo ilustrativo das funcionalidades implementadas no jogo)
-
-
-
-
 ## FUNCIONALIDADES PLANEADAS:
 
 Todas as funcionalidades planeadas foram implementadas.
