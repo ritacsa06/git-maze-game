@@ -3,7 +3,7 @@
 O nosso jogo é um labirinto textual implementado com Lanterna, com o objetivo de encontrar uma saída para poder avançar para o próximo nível. É single player, ou seja, só é possível ser jogado uma pessoa de cada vez. O jogo terá um total de 5 níveis. Pelo caminho, terá de colecionar moedas (disponíveis durante o labirinto), evitar inimigos e resolver charadas que bloqueiam certos percursos. 
 O próximo nível só fica disponível se o jogador apanhar a totalidade das moedas e responder corretamente à charada final depois de encontrar a saída. À medida que o nível aumenta, a dificuldade também aumentará, tornando assim o jogo mais interativo e desafiador para o jogador.
 
-Este projeto foi desenvolvido por Ariana Costa (up202404631@up.pt), Madalena Rodrigues (up202404211@up.pt) e Rita Alves (up202404218@up.pt) no âmbito da UC LDTS 2025/2026.
+Este projeto foi desenvolvido por Ariana Costa, Madalena Rodrigues e Rita Alves no âmbito da UC LDTS 2025/2026.
 
 ## FUNCIONALIDADES IMPLEMENTADAS:
 
